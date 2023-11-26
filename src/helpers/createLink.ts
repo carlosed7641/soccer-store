@@ -1,0 +1,1 @@
+export const createLink = (str: string) => str.split(' ').join('-').toLocaleLowerCase()
