@@ -1,0 +1,32 @@
+{
+    "banners": [
+        {
+            "id": 1,
+            "alt": "Image 1",
+            "url": "/",
+            "src": {
+                "mobile": "https://picsum.photos/id/456/768/720",
+                "desktop": "https://picsum.photos/id/456/2050/640"
+            }
+        },
+        {
+            "id": 1,
+            "alt": "Image 2",
+            "target": "_blank",
+            "url": "https://ejemplo.com",
+            "src": {
+                "mobile": "https://picsum.photos/id/432/768/720",
+                "desktop": "https://picsum.photos/id/432/2050/640"
+            }
+        },
+        {
+            "id": 1,
+            "alt": "Image 3",
+            "url": "/",
+            "src": {
+                "mobile": "https://picsum.photos/id/482/768/720",
+                "desktop": "https://picsum.photos/id/482/2050/640"
+            }
+        }
+    ]
+}
