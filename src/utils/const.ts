@@ -9,4 +9,4 @@ export const SLIDER_SETTINGS: Settings = {
     autoplay: true,
    }
 
-export const breakpoint_lg = 819
+export const BREAKPOINT_LG = 819
