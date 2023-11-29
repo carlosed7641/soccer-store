@@ -7,9 +7,15 @@
     --bg-color: #fff;
     --button-color: #3484fa;
     --primary-color: #c6f1a4;
+    --secondary-color: #e8f9da;
     --text-color: #000;
+    --text-secondary: rgba(51,51,51,.6);
 }
 
+div {
+    line-height: 0;
+}
+/** Mobile Menu Icon **/
 .hamburguer-menu[aria-expanded="true"] span:first-child {
     transform: translateY(8px) rotate(45deg);
 }
@@ -22,7 +28,7 @@
     transform: translateY(-6px) rotate(-45deg);
 }
 
-/** Slider styles **/
+/** Slider Styles **/
 .slick-arrow {
     height: 30px;
     width: 30px;

@@ -1,3 +1,5 @@
+import React from 'react'
+
 export interface Category {
     id: number
     name: string
@@ -46,4 +48,10 @@ export interface SliderSettings {
     autoplay: boolean
     autoplaySpeed: number
   }
-  
+
+  export interface PromiseItemProps {
+    title: string
+    subtitle: string
+    idx?: number
+    icon: React.ReactNode
+  }

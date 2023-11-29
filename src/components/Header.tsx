@@ -6,9 +6,9 @@ import { Category } from '../types'
 import { getCategories } from '../api/categories'
 import { List } from './List'
 import { useFetchData } from '../hooks/useFetchData'
-import logo from '../assets/logo.png'
 import { useResize } from '../hooks/useResize'
-import { breakpoint_lg } from '../utils/const'
+import { BREAKPOINT_LG } from '../utils/const'
+import logo from '../assets/logo.png'
 
 export const Header = () => {
   const { width } = useResize()
@@ -32,34 +32,34 @@ export const Header = () => {
               <span className="my-1.5 block w-6 h-px transition-all duration-200 rounded-3xl bg-[color:var(--text-color)]"></span>
             </button>
             <button>
-              <PiShoppingCartLight size={width > breakpoint_lg ? 33 : 25} />
+              <PiShoppingCartLight size={width > BREAKPOINT_LG ? 33 : 25} />
             </button>
           </div>
         </div>
         <div className="hidden items-center justify-between xl:flex">
           <ul className="flex items-center gap-3 pt-4">
             <p className="text-sm font-bold">Categorías:</p>
-            {loading ? <span className="text-sm text-[rgba(51,51,51,.6)] font-light">Cargando...</span> :
+            {loading ? <span className="text-sm text-[var(--text-secondary)] font-light">Cargando...</span> :
               categories?.map((props: Category) => (
                 <List name={props.name}
-                  classes={{ listItem: 'leading-5', link: 'text-[rgba(51,51,51,.6)] font-light hover:underline', linkText: 'text-sm' }}
+                  classes={{ listItem: 'leading-5', link: 'text-[var(--text-secondary)] font-light hover:underline', linkText: 'text-sm' }}
                   key={props.id} />
               ))
             }
           </ul>
           <ul className="flex items-center gap-3 pt-4">
             <li className="leading-5">
-              <a href="/" className="text-[rgba(51,51,51,.6)] font-light hover:underline">
+              <a href="/" className="text-[var(--text-secondary)] font-light hover:underline">
                 <span className="text-sm">Ofertas</span>
               </a>
             </li>
             <li className="leading-5">
-              <a href="/" className="text-[rgba(51,51,51,.6)] font-light hover:underline">
+              <a href="/" className="text-[var(--text-secondary)] font-light hover:underline">
                 <span className="text-sm">Crear cuenta</span>
               </a>
             </li>
             <li className="leading-5">
-              <a href="/" className="text-[rgba(51,51,51,.6)] font-light hover:underline">
+              <a href="/" className="text-[var(--text-secondary)] font-light hover:underline">
                 <span className="text-sm">Ingresar</span>
               </a>
             </li>
