@@ -23,8 +23,8 @@ export const NavMobileMenu = () => {
                     </div>
                 </div>
                 <div className="flex justify-between gap-2 mt-5">
-                    <a href="/login" className="bg-[color:var(--button-color)] text-[var(--bg-color)] text-center rounded-md px-4 text-sm font-semibold py-2.5 w-1/2">Ingresar</a>
-                    <a href="/sign-up" className="bg-[color:var(--bg-color)] text-[var(--button-color)] text-center rounded-md px-4 text-sm font-semibold py-2.5 w-1/2 border border-[color:var(--button-color)]">Crear cuenta</a>
+                    <a href="/login" className="bg-[color:var(--button-color)] text-[var(--bg-color-secondary)] text-center rounded-md px-4 text-sm font-semibold py-2.5 w-1/2">Ingresar</a>
+                    <a href="/sign-up" className="bg-[color:var(--bg-color-secondary)] text-[var(--button-color)] text-center rounded-md px-4 text-sm font-semibold py-2.5 w-1/2 border border-[color:var(--button-color)]">Crear cuenta</a>
                 </div>
             </div>
             <ul className="px-4 py-2 border-b border-slate-200">

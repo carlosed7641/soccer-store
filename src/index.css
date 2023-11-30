@@ -3,18 +3,24 @@
 @tailwind utilities;
 
 :root {
-    --bg-body: #e7e7e7;
-    --bg-color: #fff;
+    --bg-color: #ebebeb;
+    --bg-color-secondary: #fff;
     --button-color: #3484fa;
     --primary-color: #c6f1a4;
     --secondary-color: #e8f9da;
+    --tertiary-color: #5f9c2f;
     --text-color: #000;
-    --text-secondary: rgba(51,51,51,.6);
+    --text-secondary: rgba(51, 51, 51, .6);
+    --success: #00a650;
 }
 
-div {
-    line-height: 0;
+.product-title  {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
+
 /** Mobile Menu Icon **/
 .hamburguer-menu[aria-expanded="true"] span:first-child {
     transform: translateY(8px) rotate(45deg);
@@ -44,9 +50,12 @@ div {
     right: 20px;
 }
 
+
+
 .slick-prev {
     left: 20px;
 }
+
 
 .slick-dots {
     bottom: 25px;
@@ -55,14 +64,53 @@ div {
 .slick-dots li button::before,
 .slick-dots li.slick-active button::before {
     font-size: 12.5px;
-    color: var(--bg-color);
+    color: var(--bg-color-secondary);
+}
+
+/* .shelf-slider .slick-list {
+    margin: 0 8px;
+}
+ */
+
+
+/* .shelf-slider .slick-slide[aria-hidden="false"]:last-child {
+    background-color: red;
+} */
+
+/** Shelf slider styles **/
+
+.shelf-slider .slick-next {
+    right: -5px;
+}
+
+.shelf-slider .slick-prev {
+    left: -5px;
+}
+
+.shelf-slider .slick-slide {
+    padding: 0 8px;
+}
+
+.shelf-slider .slick-arrow::before,
+.shelf-slider .slick-arrow::before {
+    color: var(--tertiary-color);
+}
+
+.shelf-slider .slick-dots  {
+    bottom: -25px;
+}
+
+
+.shelf-slider .slick-dots li button::before, 
+.shelf-slider .slick-dots li.slick-active button::before {
+    color: var(--tertiary-color);
 }
 
 @media (min-width: 768px) {
     .slick-next {
         right: 45px;
     }
-    
+
     .slick-prev {
         left: 45px;
     }
