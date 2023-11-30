@@ -66,7 +66,7 @@ export const Header = () => {
           </ul>
         </div>
       </div>
-      <nav className={`bg-[color:var(--bg-color)] h-full fw-full flex flex-col justify-between ${isMenuOpen ? '' : 'hidden'}`.trim()}>
+      <nav className={`bg-[color:var(--bg-color-secondary)] h-full fw-full flex flex-col justify-between ${isMenuOpen ? '' : 'hidden'}`.trim()}>
         <NavMobileMenu />
       </nav>
     </header>

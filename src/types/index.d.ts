@@ -47,11 +47,24 @@ export interface SliderSettings {
     lazyLoad: boolean
     autoplay: boolean
     autoplaySpeed: number
-  }
+}
 
-  export interface PromiseItemProps {
+export interface PromiseItemProps {
     title: string
     subtitle: string
     idx?: number
     icon: React.ReactNode
-  }
+}
+
+export interface ProductProps {
+    id: number
+    image: string
+    name: string
+    price: number
+    discount?: number
+}
+
+export interface DiscountTagProps {
+   price: number
+   priceWithDiscount: number
+}
