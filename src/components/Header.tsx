@@ -9,6 +9,7 @@ import { useFetchData } from '../hooks/useFetchData'
 import { useResize } from '../hooks/useResize'
 import { BREAKPOINT_LG } from '../utils/const'
 import logo from '../assets/logo.png'
+import { BackToTopButton } from './BackToTopButton'
 
 export const Header = () => {
   const { width } = useResize()
@@ -18,7 +19,7 @@ export const Header = () => {
 
   return (
 
-    <header className="bg-[color:var(--primary-color)]">
+    <header className="bg-[color:var(--primary-color)] sticky w-full top-0 z-[999]">
       <div className="p-3 lg:p-4 max-w-7xl m-auto">
         <div className="flex justify-between items-center gap-3">
           <a href="/">
@@ -69,6 +70,7 @@ export const Header = () => {
       <nav className={`bg-[color:var(--bg-color-secondary)] h-full fw-full flex flex-col justify-between ${isMenuOpen ? '' : 'hidden'}`.trim()}>
         <NavMobileMenu />
       </nav>
+      <BackToTopButton />
     </header>
   )
 }

@@ -12,6 +12,7 @@ export const SLIDER_SETTINGS: Settings = {
 }
 
 export const SHELF_SLIDER_SETTINGS: Settings = {
+    className: "variable-width",
     infinite: true,
     dots: false,
     slidesToScroll: 5,
@@ -56,7 +57,7 @@ export const products: ProductProps[] = [
         name: 'Camiseta Real Madrid',
         price: 85_000,
         discount: 5_000
-    } ,
+    },
     {
         id: 3,
         image: 'https://picsum.photos/id/341/500/500',
@@ -96,5 +97,80 @@ export const products: ProductProps[] = [
         name: 'Camiseta Ajax',
         price: 75_000,
         discount: 10_000
+    }
+]
+
+export const footerItems = [
+    {
+        title: 'Camisetas',
+        items: [
+            {
+                name: 'Premier League',
+                link: '/'
+            },
+            {
+                name: 'La Liga',
+                link: '/'
+            },
+            {
+                name: 'Bundesliga',
+                link: '/'
+            },
+            {
+                name: 'Serie A',
+                link: '/'
+            }
+        ]
+    },
+    {
+        title: 'Ayuda',
+        items: [
+            {
+                name: 'Preguntas frecuentes',
+                link: '/'
+            },
+            {
+                name: 'Términos y condiciones',
+                link: '/'
+            },
+            {
+                name: 'Política de privacidad',
+                link: '/'
+            }
+        ]
+    },
+    {
+        title: 'Contáctanos',
+        items: [
+            {
+                name: 'help@soccerstore.com',
+                link: '/'
+            },
+            {
+                name: '+57 3004394704',
+                link: '/'
+            }
+        ]
+    },
+    {
+        title: 'Síguenos en',
+        items: [
+            {
+                name: 'Facebook',
+                link: '/'
+            },
+            {
+                name: 'Instagram',
+                link: '/'
+            },
+            {
+                name: 'YouTube',
+                link: '/'
+            },
+            {
+                name: 'Twitter',
+                link: '/'
+            }   
+        ]
     }
 ]
