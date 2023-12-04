@@ -18,7 +18,7 @@ export const NavMobileMenu = () => {
                 <div className="flex gap-3">
                     <PiUserCircleLight size={56} />
                     <div className="flex flex-col gap-1">
-                        <p className="font-bold mb-2.5">Bienvenido</p>
+                        <p className="font-bold mb-1.5">Bienvenido</p>
                         <p className="font-light text-xs w-4/5">Ingresa a tu cuenta para ver tus compras, favoritos, etc.</p>
                     </div>
                 </div>

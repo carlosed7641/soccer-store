@@ -68,3 +68,13 @@ export interface DiscountTagProps {
    price: number
    priceWithDiscount: number
 }
+
+type ItemsProps = {
+    name: string
+    link: string
+}
+
+export interface FooterItemsProps {
+    title: string
+    items: ItemsProps[]
+}

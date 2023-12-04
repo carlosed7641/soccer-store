@@ -1,4 +1,4 @@
-import { Header, MainSlider, PromisesList, ProductList } from './components'
+import { Header, MainSlider, PromisesList, ProductList, PromoBanner, Footer } from './components'
 
 export const App = () => {
   return (
@@ -7,10 +7,13 @@ export const App = () => {
       <main className="max-w-7xl m-auto">
         <MainSlider />
         <PromisesList />
+        <ProductList title="Lo mejor en descuento" />
+        <PromoBanner src="https://picsum.photos" />
         <ProductList title="Las más vendidas" />
-        <ProductList title="Ejemplo 2" />
-        <ProductList title="Ejemplo 3" />
+        <PromoBanner src="https://picsum.photos" />
+        <ProductList title="Nuevas camisetas" />
       </main>
+      <Footer />
     </>
   )
 }

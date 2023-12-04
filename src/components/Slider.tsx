@@ -22,7 +22,7 @@ export const MainSlider = () => {
         {
           banners?.map((banner: Banner) => (
             <a href={banner.url} className="!block" target={`${banner.target ? banner.target : '_self'}`} key={banner.id}>
-              <img src={width > BREAKPOINT_LG ? banner.src.desktop : banner.src.mobile} alt={banner.alt} />
+              <img src={width > BREAKPOINT_LG ? banner.src.desktop : banner.src.mobile} alt={banner.alt} className="w-full" />
             </a>
           ))
         }
