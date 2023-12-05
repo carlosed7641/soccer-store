@@ -1,5 +1,5 @@
 import { Settings } from 'react-slick'
-import { ProductProps } from '../types'
+import { ItemsProps, ProductProps } from '../types'
 
 export const SLIDER_SETTINGS: Settings = {
     infinite: true,
@@ -172,5 +172,56 @@ export const footerItems = [
                 link: '/'
             }   
         ]
+    }
+]
+
+export const teams: ItemsProps[] = [
+    {
+        name: 'Real Madrid',
+        link: 'https://media.api-sports.io/football/teams/541.png'
+    },
+    {
+        name: 'Barcelona',
+        link: 'https://media.api-sports.io/football/teams/529.png'
+    },
+    {
+        name: 'Liverpool',
+        link: 'https://media.api-sports.io/football/teams/40.png'
+    },
+    {
+        name: 'Manchester City',
+        link: 'https://media.api-sports.io/football/teams/50.png'
+    },
+    {
+        name: 'Manchester United',
+        link: 'https://media.api-sports.io/football/teams/33.png'
+    },
+    {
+        name: 'Chelsea',
+        link: 'https://media.api-sports.io/football/teams/49.png'
+    },
+    {
+        name: 'Arsenal',
+        link: 'https://media.api-sports.io/football/teams/42.png'
+    },
+    {
+        name: 'Tottenham Hotspur',
+        link: 'https://media.api-sports.io/football/teams/47.png'
+    },
+    {
+        name: 'Bayern Munich',
+        link: 'https://media.api-sports.io/football/teams/157.png'
+    },
+    {
+        name: 'Borussia Dortmund',
+        link: 'https://media.api-sports.io/football/teams/165.png'
+    },
+    {
+        name: 'Paris Saint-Germain',
+        link: 'https://media.api-sports.io/football/teams/85.png'
+    },
+    {
+        name: 'Ajax',
+        link: 'https://media.api-sports.io/football/teams/194.png'
     }
 ]

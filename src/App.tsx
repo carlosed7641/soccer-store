@@ -1,4 +1,6 @@
-import { Header, MainSlider, PromisesList, ProductList, PromoBanner, Footer } from './components'
+import { Header, MainSlider, PromisesList, ProductList, PromoBanner, LeaguesCarousel ,Footer } from './components'
+import 'slick-carousel/slick/slick.css'
+import 'slick-carousel/slick/slick-theme.css'
 
 export const App = () => {
   return (
@@ -11,6 +13,7 @@ export const App = () => {
         <PromoBanner src="https://picsum.photos" />
         <ProductList title="Las más vendidas" />
         <PromoBanner src="https://picsum.photos" />
+        <LeaguesCarousel />
         <ProductList title="Nuevas camisetas" />
       </main>
       <Footer />
