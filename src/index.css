@@ -101,6 +101,12 @@
     background-color: red;
 } */
 
+.leagues-carousel .slick-slide {
+    padding: 0 4px;
+    display: flex;
+    justify-content: center;
+}
+
 @media (min-width: 768px) {
     .slick-next {
         right: 45px;
