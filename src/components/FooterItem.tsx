@@ -2,8 +2,6 @@ import { FC, useState } from 'react'
 import { PiCaretDownBold, PiCaretUpBold } from 'react-icons/pi'
 import { FooterItemsProps } from '../types'
 
-
-
 export const FooterItem:FC<FooterItemsProps> = ({title, items}) => {
 
     const [isOpen, setIsOpen] = useState(false)

@@ -75,7 +75,7 @@
 }
 
 .shelf-slider .slick-prev {
-    left: -5px;
+    left: -1px;
 }
 
 .shelf-slider .slick-slide {
@@ -97,12 +97,8 @@
     color: var(--tertiary-color);
 }
 
-/* .shelf-slider .slick-slide{
-    background-color: red;
-} */
-
 .leagues-carousel .slick-slide {
-    padding: 0 4px;
+    padding: 0;
     display: flex;
     justify-content: center;
 }

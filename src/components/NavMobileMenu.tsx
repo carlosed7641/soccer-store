@@ -13,7 +13,6 @@ export const NavMobileMenu = () => {
 
     return (
         <>
-
             <div className="bg-[color:var(--primary-color)] p-4">
                 <div className="flex gap-3">
                     <PiUserCircleLight size={56} />
@@ -22,9 +21,9 @@ export const NavMobileMenu = () => {
                         <p className="font-light text-xs w-4/5">Ingresa a tu cuenta para ver tus compras, favoritos, etc.</p>
                     </div>
                 </div>
-                <div className="flex justify-between gap-2 mt-5">
-                    <a href="/login" className="bg-[color:var(--button-color)] text-[var(--bg-color-secondary)] text-center rounded-md px-4 text-sm font-semibold py-2.5 w-1/2">Ingresar</a>
-                    <a href="/sign-up" className="bg-[color:var(--bg-color-secondary)] text-[var(--button-color)] text-center rounded-md px-4 text-sm font-semibold py-2.5 w-1/2 border border-[color:var(--button-color)]">Crear cuenta</a>
+                <div className="flex justify-between gap-2 mt-5 md:flex-col">
+                    <a href="/login" className="bg-[color:var(--button-color)] text-[var(--bg-color-secondary)] text-center rounded-md px-4 text-sm font-semibold py-2.5 w-1/2 md:w-full">Ingresar</a>
+                    <a href="/sign-up" className="bg-[color:var(--bg-color-secondary)] text-[var(--button-color)] text-center rounded-md px-4 text-sm font-semibold py-2.5 w-1/2 border border-[color:var(--button-color)] md:w-full">Crear cuenta</a>
                 </div>
             </div>
             <ul className="px-4 py-2 border-b border-slate-200">

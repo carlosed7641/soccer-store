@@ -1,6 +1,7 @@
-import { Header, MainSlider, PromisesList, ProductList, PromoBanner, LeaguesCarousel ,Footer } from './components'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
+import { Header, MainSlider, PromisesList, ProductList, PromoBanner, LeaguesCarousel ,Footer } from './components'
+
 
 export const App = () => {
   return (

@@ -1,6 +1,6 @@
+import Slider from 'react-slick'
 import { SHELF_SLIDER_SETTINGS, teams } from '../utils/const'
 import { createLink } from '../helpers/createLink'
-import Slider from 'react-slick'
 
 
 export const LeaguesCarousel = () => {
