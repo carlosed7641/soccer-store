@@ -8,8 +8,9 @@ import { List } from './List'
 import { useFetchData } from '../hooks/useFetchData'
 import { useResize } from '../hooks/useResize'
 import { BREAKPOINT_LG } from '../utils/const'
-import logo from '../assets/logo.png'
 import { BackToTopButton } from './BackToTopButton'
+import { MdOutlineLocalOffer } from 'react-icons/md'
+import logo from '../assets/logo.png'
 
 export const Header = () => {
   const { width } = useResize()
@@ -50,7 +51,8 @@ export const Header = () => {
           </ul>
           <ul className="flex items-center gap-3 pt-4">
             <li className="leading-5">
-              <a href="/" className="text-[var(--text-secondary)] font-light hover:underline">
+              <a href="/" className="hover:underline flex gap-1 items-center font-bold">
+                <MdOutlineLocalOffer size={18} />
                 <span className="text-sm">Ofertas</span>
               </a>
             </li>

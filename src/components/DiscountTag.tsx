@@ -1,6 +1,6 @@
 import { FC } from 'react'
-import { getDiscountPercentage } from '../helpers/getDiscountPercentage'
 import { DiscountTagProps } from '../types'
+import { getDiscountPercentage } from '../helpers/getDiscountPercentage'
 import { useResize } from '../hooks/useResize'
 import { BREAKPOINT_MD } from '../utils/const'
 
