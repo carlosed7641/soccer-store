@@ -1,7 +1,7 @@
 import { FC } from 'react'
+import { DiscountTag } from './DiscountTag'
 import { ProductProps } from '../types'
 import { createLink } from '../helpers'
-import { DiscountTag } from './DiscountTag'
 
 export const Product: FC<ProductProps> = ({ image, id, listPrice, name, sellingPrice }) => {
 

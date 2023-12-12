@@ -8,6 +8,7 @@ export const getBanners = async (): Promise<Banner[]> => {
         return data.banners
 
     } catch (error) {
+        console.error('Error: ', error)
         return []
     }
 }

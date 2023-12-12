@@ -1,6 +1,6 @@
 import toast, { ToastBar, Toaster } from 'react-hot-toast'
 import { useResize } from '../hooks/useResize'
-import { BREAKPOINT_MD } from '../utils/const'
+import { BREAKPOINTS } from '../utils/const'
 
 export const Toast = () => {
 
@@ -8,7 +8,7 @@ export const Toast = () => {
     
     return (
         <Toaster
-            position={width <= BREAKPOINT_MD ? 'bottom-center' : 'top-right'}
+            position={width >= BREAKPOINTS.md ? 'top-right' : 'bottom-center'}
             toastOptions={{
                 duration: 2000,
                 className: 'bg-[color:var(--secondary-color)] text-[color:var(--text-colors)]',

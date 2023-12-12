@@ -1,7 +1,7 @@
 import { Settings } from 'react-slick'
-import { ItemsProps, ProductProps } from '../types'
+import { Breakpoints, FooterItemsProps, ItemsProps, ProductProps } from '../types'
 
-export const SLIDER_SETTINGS: Settings = {
+export const MAIN_SLIDER_SETTINGS: Settings = {
     infinite: true,
     dots: true,
     slidesToShow: 1,
@@ -12,7 +12,7 @@ export const SLIDER_SETTINGS: Settings = {
 }
 
 export const SHELF_SLIDER_SETTINGS: Settings = {
-    className: "variable-width",
+    className: 'variable-width',
     infinite: true,
     dots: false,
     slidesToScroll: 5,
@@ -39,8 +39,10 @@ export const SHELF_SLIDER_SETTINGS: Settings = {
     ]
 }
 
-export const BREAKPOINT_MD = 767
-export const BREAKPOINT_LG = 1023
+export const BREAKPOINTS: Breakpoints = {
+    md: 768,
+    lg: 1024
+}
 
 /** Temporal */
 export const products: ProductProps[] = [
@@ -127,7 +129,7 @@ export const products: ProductProps[] = [
     }
 ]
 
-export const footerItems = [
+export const footerItems: FooterItemsProps[] = [
     {
         title: 'Camisetas',
         items: [

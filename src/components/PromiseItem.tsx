@@ -1,7 +1,6 @@
 import { FC } from 'react'
 import { PromiseItemProps } from '../types'
 
-
 export const PromiseItem: FC<PromiseItemProps> = ({ title, subtitle, icon, idx }) => {
     return (
         <li className={`flex justify-start  items-center gap-2 border-none md:justify-center ${idx == 0 ? 'lg:border-none' : 'lg:border-solid border-l border-l-[#bae6c0]'}`}>

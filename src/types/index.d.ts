@@ -72,7 +72,7 @@ export interface DiscountTagProps {
    fontSize?: string
 }
 
-type ItemsProps = {
+export interface ItemsProps  {
     id: number
     name: string
     link: string
@@ -81,4 +81,9 @@ type ItemsProps = {
 export interface FooterItemsProps {
     title: string
     items: ItemsProps[]
+}
+
+export interface Breakpoints {
+    md: number
+    lg: number
 }
