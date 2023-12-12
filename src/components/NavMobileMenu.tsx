@@ -4,7 +4,7 @@ import { MdOutlineLocalOffer } from 'react-icons/md'
 import { IoShirtOutline } from 'react-icons/io5'
 import { getCategories } from '../api/categories'
 import { Category } from '../types'
-import { List } from './List'
+import { MenuList } from './'
 import { useFetchData } from '../hooks/useFetchData'
 
 export const NavMobileMenu = () => {
@@ -47,7 +47,7 @@ export const NavMobileMenu = () => {
                 </div>
                 {loading ? 'Cargando...' :
                     categories?.map((props: Category) => (
-                        <List name={props.name}
+                        <MenuList name={props.name}
                             classes={{ listItem: 'leading-5 p-3', link: '', linkText: 'text-sm' }}
                             key={props.id} />
                     ))

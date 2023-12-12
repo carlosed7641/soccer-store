@@ -6,7 +6,7 @@ export const useFetchData = <T>({ fetchDataFunction }: UseFetchDataProps<T>) => 
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
-        const fetchData = async () => {
+        (async () => {
             try {
                 const result = await fetchDataFunction()
                 setData(result)
@@ -15,9 +15,8 @@ export const useFetchData = <T>({ fetchDataFunction }: UseFetchDataProps<T>) => 
             } finally {
                 setLoading(false)
             }
-        }
+        })()
 
-        fetchData()
     }, [fetchDataFunction])
 
     return { data, loading }

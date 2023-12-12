@@ -1,8 +1,8 @@
 import { FC } from 'react'
-import { createLink } from '../helpers'
 import { ListProps } from '../types'
+import { createLink } from '../helpers'
 
-export const List: FC<ListProps> = ({name, classes}) => {
+export const MenuList: FC<ListProps> = ({name, classes}) => {
     return (
         <li className={classes.listItem}>
             <a href={`/${createLink(name)}`} className={classes.link}>

@@ -1,6 +1,6 @@
 import Slider from 'react-slick'
-import { SHELF_SLIDER_SETTINGS, products } from '../utils/const'
 import { Product } from './Product'
+import { products, SHELF_SLIDER_SETTINGS } from '../utils'
 
 export const ProductList = ({ title }: {title: string}) => {
     return (

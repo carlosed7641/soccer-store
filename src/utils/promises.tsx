@@ -1,5 +1,5 @@
-import { LiaShippingFastSolid } from 'react-icons/lia'
 import { MdOutlineSecurity, MdOutlinePayment } from 'react-icons/md'
+import { LiaShippingFastSolid } from 'react-icons/lia'
 import { TfiHeadphoneAlt } from 'react-icons/tfi'
 import { PromiseItemProps } from '../types'
 
