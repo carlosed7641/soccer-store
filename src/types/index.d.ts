@@ -60,16 +60,20 @@ export interface ProductProps {
     id: number
     image: string
     name: string
-    price: number
-    discount?: number
+    brand: string
+    reference: string
+    sellingPrice: number
+    listPrice: number
 }
 
 export interface DiscountTagProps {
    price: number
    priceWithDiscount: number
+   fontSize?: string
 }
 
 type ItemsProps = {
+    id: number
     name: string
     link: string
 }

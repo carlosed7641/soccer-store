@@ -3,26 +3,24 @@ import { ProductProps } from '../types'
 import { createLink } from '../helpers'
 import { DiscountTag } from './DiscountTag'
 
-export const Product: FC<ProductProps> = ({ image, price, name, discount }) => {
-
-    const priceWithDiscount = discount ? price - discount : null
+export const Product: FC<ProductProps> = ({ image, id, listPrice, name, sellingPrice }) => {
 
     return (
-        <a href={`/${createLink(name)}/p`}>
+        <a href={`/${createLink(name)}/p/${id}`}>
             <img src={image} alt={name} />
             <div className="bg-[color:var(--bg-color-secondary)] p-4 flex flex-col gap-3 min-h-[140px]">
                 <span className="product-title block font-light">{name}</span>
                 <div className="flex flex-col gap-1">
-                    {discount && <p className="text-[var(--text-secondary)] line-through text-xs">${price.toLocaleString('ES-es')}</p>}
+                    { sellingPrice !==  listPrice && <p className="text-[var(--text-secondary)] line-through text-xs">${listPrice.toLocaleString('ES-es')}</p> }
                     <div className="flex gap-2">
                         {
-                            priceWithDiscount ?
+                            sellingPrice !==  listPrice ?
                             <>
-                                <p className="font-bold text-sm lg:text-lg">${priceWithDiscount.toLocaleString('ES-es')}</p>
-                                <DiscountTag price={price} priceWithDiscount={priceWithDiscount} />
+                                <p className="font-bold text-sm lg:text-lg">${sellingPrice.toLocaleString('ES-es')}</p>
+                                <DiscountTag price={listPrice} priceWithDiscount={sellingPrice} />
                             </>
                             :
-                            <p className="font-bold text-sm lg:text-lg">${price.toLocaleString('ES-es')}</p>
+                            <p className="font-bold text-sm lg:text-lg">${sellingPrice.toLocaleString('ES-es')}</p>
                         }
                     </div>
                 </div>
