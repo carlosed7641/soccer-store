@@ -46,57 +46,84 @@ export const BREAKPOINT_LG = 1023
 export const products: ProductProps[] = [
     {
         id: 1,
-        image: 'https://picsum.photos/id/456/500/500',
+        image: 'https://picsum.photos/id/456/1200/1200',
         name: 'Camiseta Bayern Munich',
-        price: 65_000,
-        discount: 20_000
+        brand: 'Adidas',
+        reference: 'ABC123',
+        sellingPrice: 45_000,
+        listPrice: 90_000
     },
     {
         id: 2,
-        image: 'https://picsum.photos/id/404/500/500',
+        image: 'https://picsum.photos/id/404/1200/1200',
         name: 'Camiseta Real Madrid',
-        price: 85_000,
-        discount: 5_000
+        brand: 'Adidas',
+        reference: 'ABC124',
+        sellingPrice: 85_000,
+        listPrice: 90_000
     },
     {
         id: 3,
-        image: 'https://picsum.photos/id/341/500/500',
+        image: 'https://picsum.photos/id/341/1200/1200',
         name: 'Camiseta Paris Saint Germain',
-        price: 70_000,
-        discount: 15_000
+        brand: 'Nike',
+        reference: 'ABC125',
+        sellingPrice: 70_000,
+        listPrice: 85_000
     },
     {
         id: 4,
-        image: 'https://picsum.photos/id/501/500/500',
+        image: 'https://picsum.photos/id/501/1200/1200',
         name: 'Camiseta Chelsea',
-        price: 60_000
+        brand: 'Nike',
+        reference: 'ABC126',
+        sellingPrice: 60_000,
+        listPrice: 60_000
     },
     {
         id: 5,
-        image: 'https://picsum.photos/id/420/500/500',
-        name: 'Camiseta Juventus',
-        price: 55_000,
-        discount: 10_000
+        image: 'https://picsum.photos/id/420/1200/1200',
+        name: 'Camiseta Manchester City',
+        brand: 'Puma',
+        reference: 'ABC127',
+        sellingPrice: 55_000,
+        listPrice: 65_000
     },
     {
         id: 6,
-        image: 'https://picsum.photos/id/411/500/500',
+        image: 'https://picsum.photos/id/411/1200/1200',
         name: 'Camiseta Borussia Dortmund',
-        price: 105_000,
-        discount: 5_500
+        brand: 'Puma',
+        reference: 'ABC128',
+        sellingPrice: 105_000,
+        listPrice: 110_000
     },
     {
         id: 7,
-        image: 'https://picsum.photos/id/380/500/500',
+        image: 'https://picsum.photos/id/380/1200/1200',
         name: 'Camiseta Barcelona',
-        price: 80_000
+        brand: 'Nike',
+        reference: 'ABC129',
+        sellingPrice: 80_000,
+        listPrice: 80_000
     },
     {
         id: 8,
-        image: 'https://picsum.photos/id/447/500/500',
+        image: 'https://picsum.photos/id/447/1200/1200',
+        name: 'Camiseta Liverpool',
+        brand: 'Nike',
+        reference: 'ABC130',
+        sellingPrice: 75_000,
+        listPrice: 85_000
+    },
+    {
+        id: 9,
+        image: 'https://picsum.photos/id/455/1200/1200',
         name: 'Camiseta Ajax',
-        price: 75_000,
-        discount: 10_000
+        brand: 'Adidas',
+        reference: 'ABC131',
+        sellingPrice: 55_000,
+        listPrice: 70_000
     }
 ]
 
@@ -177,50 +204,47 @@ export const footerItems = [
 
 export const teams: ItemsProps[] = [
     {
+        id: 2,
         name: 'Real Madrid',
         link: 'https://media.api-sports.io/football/teams/541.png'
     },
     {
+        id: 7,
         name: 'Barcelona',
         link: 'https://media.api-sports.io/football/teams/529.png'
     },
     {
+        id: 8,
         name: 'Liverpool',
         link: 'https://media.api-sports.io/football/teams/40.png'
     },
     {
+        id: 5,
         name: 'Manchester City',
         link: 'https://media.api-sports.io/football/teams/50.png'
     },
     {
-        name: 'Manchester United',
-        link: 'https://media.api-sports.io/football/teams/33.png'
-    },
-    {
+        id: 4,
         name: 'Chelsea',
         link: 'https://media.api-sports.io/football/teams/49.png'
     },
     {
-        name: 'Arsenal',
-        link: 'https://media.api-sports.io/football/teams/42.png'
-    },
-    {
-        name: 'Tottenham Hotspur',
-        link: 'https://media.api-sports.io/football/teams/47.png'
-    },
-    {
+        id: 1,
         name: 'Bayern Munich',
         link: 'https://media.api-sports.io/football/teams/157.png'
     },
     {
+        id: 6,
         name: 'Borussia Dortmund',
         link: 'https://media.api-sports.io/football/teams/165.png'
     },
     {
+        id: 3,
         name: 'Paris Saint-Germain',
         link: 'https://media.api-sports.io/football/teams/85.png'
     },
     {
+        id: 9,
         name: 'Ajax',
         link: 'https://media.api-sports.io/football/teams/194.png'
     }

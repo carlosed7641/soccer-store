@@ -10,8 +10,8 @@ export const LeaguesCarousel = () => {
             <div className="shelf-slider leagues-carousel">
                 <Slider {...SHELF_SLIDER_SETTINGS}>
                     {
-                        teams.map(({ name, link }) => (
-                            <a href={`/camiseta-${createLink(name)}/p`} className="bg-[color:var(--bg-color-secondary)] rounded-full !w-auto p-7 shadow-md" key={name}>
+                        teams.map(({ name, link, id }) => (
+                            <a href={`/camiseta-${createLink(name)}/p/${id}`} className="bg-[color:var(--bg-color-secondary)] rounded-full !w-auto p-7 shadow-md" key={name}>
                                 <img src={link} alt={name} title={name} className="w-20 h-20" />
                             </a>
                         ))
