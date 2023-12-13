@@ -1,4 +1,5 @@
 import { FC } from 'react'
+import { Link } from 'react-router-dom'
 import { DiscountTag } from './DiscountTag'
 import { ProductProps } from '../types'
 import { createLink } from '../helpers'
@@ -6,7 +7,7 @@ import { createLink } from '../helpers'
 export const Product: FC<ProductProps> = ({ image, id, listPrice, name, sellingPrice }) => {
 
     return (
-        <a href={`/${createLink(name)}/p/${id}`}>
+        <Link to={`/${createLink(name)}/p/${id}`}>
             <img src={image} alt={name} />
             <div className="bg-[color:var(--bg-color-secondary)] p-4 flex flex-col gap-3 min-h-[140px]">
                 <span className="product-title block font-light">{name}</span>
@@ -25,6 +26,6 @@ export const Product: FC<ProductProps> = ({ image, id, listPrice, name, sellingP
                     </div>
                 </div>
             </div>
-        </a>
+        </Link>
     )
 }

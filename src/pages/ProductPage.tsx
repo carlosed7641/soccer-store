@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { Toast } from '../components/Toast'
-import { Layout } from '../Layout'
+import { Layout } from '../layout'
 import { PromisesList, PromoBanner } from '../components'
 import { ProductImage, ProductInfo, ProductPrice, ProductQuantity, AddToCartButton } from '../components/products'
 import { getProductById } from '../helpers/getProductById'
@@ -38,8 +38,14 @@ export const ProductPage = () => {
             />
             <PromoBanner src="https://picsum.photos" />
             <div className="py-2 flex gap-3">
-              <ProductQuantity quantity={quantity} setQuantity={setQuantity} />
-              <AddToCartButton product={product} quantity={quantity} />
+              <ProductQuantity 
+                quantity={quantity} 
+                setQuantity={setQuantity} 
+              />
+              <AddToCartButton 
+                id={product.id} 
+                quantity={quantity} 
+              />
             </div>
           </div>
         </div>

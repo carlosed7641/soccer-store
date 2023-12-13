@@ -1,4 +1,5 @@
 import { FC, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { PiCaretDownBold, PiCaretUpBold } from 'react-icons/pi'
 import { FooterItemsProps } from '../types'
 
@@ -16,7 +17,7 @@ export const FooterItem:FC<FooterItemsProps> = ({title, items}) => {
                 <ul className={`overflow-hidden text-[var(--text-secondary)] pl-2.5 lg:pl-0 flex flex-col gap-2 lg:gap-5 lg:text-sm`}>
                     {items.map(({name, link}) => (
                         <li key={name}>
-                            <a href={link} className="hover:underline">{name}</a>
+                            <Link to={link} className="hover:underline">{name}</Link>
                         </li>
                     )
                     )}
