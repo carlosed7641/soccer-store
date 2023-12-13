@@ -1,4 +1,5 @@
 import Slider from 'react-slick'
+import { Link } from 'react-router-dom'
 import { teams, SHELF_SLIDER_SETTINGS } from '../utils/const'
 import { createLink } from '../helpers/createLink'
 
@@ -10,9 +11,9 @@ export const LeaguesCarousel = () => {
                 <Slider {...SHELF_SLIDER_SETTINGS}>
                     {
                         teams.map(({ name, link, id }) => (
-                            <a href={`/camiseta-${createLink(name)}/p/${id}`} className="bg-[color:var(--bg-color-secondary)] rounded-full !w-auto p-7 shadow-md" key={name}>
+                            <Link to={`/camiseta-${createLink(name)}/p/${id}`} className="bg-[color:var(--bg-color-secondary)] rounded-full !w-auto p-7 shadow-md" key={name}>
                                 <img src={link} alt={name} title={name} className="w-20 h-20" />
-                            </a>
+                            </Link>
                         ))
                     }
                 </Slider>

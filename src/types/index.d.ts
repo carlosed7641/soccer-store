@@ -87,3 +87,8 @@ export interface Breakpoints {
     md: number
     lg: number
 }
+
+export interface Cart {
+    id: number
+    quantity: number
+}

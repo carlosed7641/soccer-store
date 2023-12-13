@@ -1,4 +1,5 @@
 import Slider from 'react-slick'
+import { Link } from 'react-router-dom'
 import { useFetchData, useResize } from '../hooks'
 import { getBanners } from '../api'
 import { MAIN_SLIDER_SETTINGS, BREAKPOINTS } from '../utils'
@@ -15,9 +16,9 @@ export const MainSlider = () => {
       <Slider {...MAIN_SLIDER_SETTINGS}>
         {
           banners?.map(({ id, url, src, alt, target }) => (
-            <a href={url} className="!block" target={`${target ? target : '_self'}`} key={id}>
+            <Link to={url} className="!block" target={`${target ? target : '_self'}`} key={id}>
               <img src={width > BREAKPOINTS.lg ? src.desktop : src.mobile} alt={alt} className="w-full" />
-            </a>
+            </Link>
           ))
         }
       </Slider>

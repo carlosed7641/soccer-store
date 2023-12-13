@@ -1,4 +1,4 @@
-import { Footer, Header } from './components'
+import { Footer, Header } from '../components'
 
 interface Props {
     children: React.ReactNode

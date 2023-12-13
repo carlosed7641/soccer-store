@@ -1,10 +1,11 @@
 import { Route, Routes } from 'react-router-dom'
-import { HomePage, ProductPage } from '../pages'
+import { CartPage, HomePage, ProductPage } from '../pages'
 
 export const AppRouter = () => {
   return (
       <Routes>
         <Route path="/" element={<HomePage />}/>
+        <Route path="/cart" element={<CartPage />}/>
         <Route path="/:productSlug/p/:id" element={<ProductPage />} /> 
       </Routes>
   )

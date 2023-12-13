@@ -1,4 +1,4 @@
-import { Layout } from '../Layout'
+import { Layout } from '../layout'
 import { LeaguesCarousel, MainSlider, ProductList, PromisesList, PromoBanner } from '../components'
 
 export const HomePage = () => {
