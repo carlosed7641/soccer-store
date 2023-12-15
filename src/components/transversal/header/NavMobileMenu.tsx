@@ -3,10 +3,10 @@ import { PiUserCircleLight } from 'react-icons/pi'
 import { HiOutlineHome } from 'react-icons/hi2'
 import { MdOutlineLocalOffer } from 'react-icons/md'
 import { IoShirtOutline } from 'react-icons/io5'
-import { getCategories } from '../api/categories'
-import { Category } from '../types'
-import { MenuList } from './'
-import { useFetchData } from '../hooks/useFetchData'
+import { getCategories } from '../../../api/categories'
+import { Category } from '../../../types'
+import { MenuList } from './MenuList'
+import { useFetchData } from '../../../hooks/useFetchData'
 
 export const NavMobileMenu = () => {
 

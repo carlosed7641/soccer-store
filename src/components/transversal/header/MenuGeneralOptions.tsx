@@ -1,7 +1,7 @@
 import { MdOutlineLocalOffer } from 'react-icons/md'
 import { Link } from 'react-router-dom'
 
-export const GeneralOptions = () => {
+export const MenuGeneralOptions = () => {
     return (
         <ul className="flex items-center gap-3 pt-4">
             <li className="leading-5">

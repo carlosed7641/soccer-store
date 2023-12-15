@@ -1,6 +1,6 @@
-import { MenuList } from './'
-import { getCategories } from '../api'
-import { useFetchData } from '../hooks'
+import { MenuList } from './MenuList'
+import { getCategories } from '../../../api'
+import { useFetchData } from '../../../hooks'
 
 export const Menu = () => {
 

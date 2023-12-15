@@ -1,7 +1,7 @@
 import { FC } from 'react'
 import { Link } from 'react-router-dom'
-import { ListProps } from '../types'
-import { createLink } from '../helpers'
+import { ListProps } from '../../../types'
+import { createLink } from '../../../helpers'
 
 export const MenuList: FC<ListProps> = ({name, classes}) => {
     return (

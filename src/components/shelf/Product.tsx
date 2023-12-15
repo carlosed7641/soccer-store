@@ -1,8 +1,8 @@
 import { FC } from 'react'
 import { Link } from 'react-router-dom'
-import { DiscountTag } from './DiscountTag'
-import { ProductProps } from '../types'
-import { createLink } from '../helpers'
+import { DiscountTag } from '../DiscountTag'
+import { ProductProps } from '../../types'
+import { createLink } from '../../helpers'
 
 export const Product: FC<ProductProps> = ({ image, id, listPrice, name, sellingPrice }) => {
 
