@@ -77,10 +77,14 @@ export interface ItemsProps  {
     name: string
     link: string
 }
+interface FooterItems  {
+    name: string
+    link: string
+}
 
 export interface FooterItemsProps {
     title: string
-    items: ItemsProps[]
+    items: FooterItems[]
 }
 
 export interface Breakpoints {
@@ -89,6 +93,10 @@ export interface Breakpoints {
 }
 
 export interface Cart {
-    id: number
+    product: ProductProps
     quantity: number
+}
+
+export interface PropsCartSummary {
+    items: Cart[]
 }

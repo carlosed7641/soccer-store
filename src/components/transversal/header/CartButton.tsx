@@ -1,8 +1,8 @@
 import { PiShoppingCartLight } from 'react-icons/pi'
 import { Link } from 'react-router-dom'
-import { useCartStore } from '../store/cartStore'
-import { useResize } from '../hooks'
-import { BREAKPOINTS } from '../utils'
+import { useCartStore } from '../../../store/cartStore'
+import { useResize } from '../../../hooks'
+import { BREAKPOINTS } from '../../../utils'
 
 export const CartButton = () => {
 
@@ -18,7 +18,7 @@ export const CartButton = () => {
                 left-4 bg-[color:var(--success)] rounded-full w-4 h-4 
                 text-[10.5px] lg:w-6 lg:h-6 
                 lg:text-sm flex items-center justify-center text-[color:var(--bg-color)] font-bold">
-                    {items.length}
+                    {items.reduce((acc, item) => acc + item.quantity, 0)}
                 </span>
             }
         </Link>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { CartButton, HamburgerMenu, NavMobileMenu, BackToTopButton, Searcher, Logo, Menu, GeneralOptions } from './'
+import { CartButton, HamburgerMenu, NavMobileMenu, Searcher, Logo, Menu, MenuGeneralOptions } from './header/index'
+import { BackToTopButton } from './BackToTopButton'
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -20,7 +21,7 @@ export const Header = () => {
         </div>
         <div className="hidden items-center justify-between xl:flex">
           <Menu />
-          <GeneralOptions />
+          <MenuGeneralOptions />
         </div>
       </div>
       <nav className={`bg-[color:var(--bg-color-secondary)] h-full fw-full flex flex-col justify-between ${isMenuOpen ? '' : 'hidden'}`.trim()}>

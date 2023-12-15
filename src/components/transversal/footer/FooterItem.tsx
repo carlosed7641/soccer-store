@@ -1,7 +1,7 @@
 import { FC, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PiCaretDownBold, PiCaretUpBold } from 'react-icons/pi'
-import { FooterItemsProps } from '../types'
+import { FooterItemsProps } from '../../../types'
 
 export const FooterItem:FC<FooterItemsProps> = ({title, items}) => {
 

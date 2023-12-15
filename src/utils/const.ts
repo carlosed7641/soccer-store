@@ -44,6 +44,9 @@ export const BREAKPOINTS: Breakpoints = {
     lg: 1024
 }
 
+export const options = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+
 /** Temporal */
 export const products: ProductProps[] = [
     {

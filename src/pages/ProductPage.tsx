@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
-import { Toast } from '../components/Toast'
+import { Toast } from '../components/transversal/Toast'
 import { Layout } from '../layout'
 import { PromisesList, PromoBanner } from '../components'
-import { ProductImage, ProductInfo, ProductPrice, ProductQuantity, AddToCartButton } from '../components/products'
+import { ProductImage, ProductInfo, ProductPrice, ProductQuantity, AddToCartButton } from '../components/product'
 import { getProductById } from '../helpers/getProductById'
 
 
@@ -43,7 +43,7 @@ export const ProductPage = () => {
                 setQuantity={setQuantity} 
               />
               <AddToCartButton 
-                id={product.id} 
+                product={product} 
                 quantity={quantity} 
               />
             </div>
