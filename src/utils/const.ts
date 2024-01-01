@@ -47,6 +47,10 @@ export const BREAKPOINTS: Breakpoints = {
 export const options = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 
+export const HIDDEN_FILTERS = ['id', 'name', 'image', 'listPrice', 'reference', 'categoryPath', 'sellingPrice']
+
+
+
 /** Temporal */
 export const products: ProductProps[] = [
     {
@@ -55,6 +59,9 @@ export const products: ProductProps[] = [
         name: 'Camiseta Bayern Munich',
         brand: 'Adidas',
         reference: 'ABC123',
+        categoryPath: ['Camisetas', 'Bundesliga'],
+        category: 'Camisetas',
+        subcategory: 'Bundesliga',
         sellingPrice: 45_000,
         listPrice: 90_000
     },
@@ -64,6 +71,9 @@ export const products: ProductProps[] = [
         name: 'Camiseta Real Madrid',
         brand: 'Adidas',
         reference: 'ABC124',
+        categoryPath: ['Camisetas', 'La Liga'],
+        category: 'Camisetas',
+        subcategory: 'La Liga',
         sellingPrice: 85_000,
         listPrice: 90_000
     },
@@ -73,6 +83,9 @@ export const products: ProductProps[] = [
         name: 'Camiseta Paris Saint Germain',
         brand: 'Nike',
         reference: 'ABC125',
+        categoryPath: ['Camisetas', 'Ligue 1'],
+        category: 'Camisetas',
+        subcategory: 'Ligue 1',
         sellingPrice: 70_000,
         listPrice: 85_000
     },
@@ -82,6 +95,9 @@ export const products: ProductProps[] = [
         name: 'Camiseta Chelsea',
         brand: 'Nike',
         reference: 'ABC126',
+        categoryPath: ['Camisetas', 'Premier League'],
+        category: 'Camisetas',
+        subcategory: 'Premier League',
         sellingPrice: 60_000,
         listPrice: 60_000
     },
@@ -91,6 +107,9 @@ export const products: ProductProps[] = [
         name: 'Camiseta Manchester City',
         brand: 'Puma',
         reference: 'ABC127',
+        categoryPath: ['Camisetas', 'Premier League'],
+        category: 'Camisetas',
+        subcategory: 'Premier League',
         sellingPrice: 55_000,
         listPrice: 65_000
     },
@@ -100,6 +119,9 @@ export const products: ProductProps[] = [
         name: 'Camiseta Borussia Dortmund',
         brand: 'Puma',
         reference: 'ABC128',
+        categoryPath: ['Camisetas', 'Bundesliga'],
+        category: 'Camisetas',
+        subcategory: 'Bundesliga',
         sellingPrice: 105_000,
         listPrice: 110_000
     },
@@ -109,6 +131,9 @@ export const products: ProductProps[] = [
         name: 'Camiseta Barcelona',
         brand: 'Nike',
         reference: 'ABC129',
+        categoryPath: ['Camisetas', 'La Liga'],
+        category: 'Camisetas',
+        subcategory: 'La Liga',
         sellingPrice: 80_000,
         listPrice: 80_000
     },
@@ -118,6 +143,9 @@ export const products: ProductProps[] = [
         name: 'Camiseta Liverpool',
         brand: 'Nike',
         reference: 'ABC130',
+        categoryPath: ['Camisetas', 'Premier League'],
+        category: 'Camisetas',
+        subcategory: 'Premier League',
         sellingPrice: 75_000,
         listPrice: 85_000
     },
@@ -127,8 +155,23 @@ export const products: ProductProps[] = [
         name: 'Camiseta Ajax',
         brand: 'Adidas',
         reference: 'ABC131',
+        categoryPath: ['Camisetas', 'Otras ligas'],
+        category: 'Camisetas',
+        subcategory: 'Otras ligas',
         sellingPrice: 55_000,
         listPrice: 70_000
+    },
+    {
+        id: 10,
+        image: 'https://picsum.photos/id/458/1200/1200',
+        name: 'Camiseta Atlético de Madrid',
+        brand: 'Nike',
+        reference: 'ABC132',
+        categoryPath: ['Camisetas', 'La Liga'],
+        category: 'Camisetas',
+        subcategory: 'La Liga',
+        sellingPrice: 65_000,
+        listPrice: 85_000
     }
 ]
 

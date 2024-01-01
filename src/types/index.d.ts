@@ -62,6 +62,9 @@ export interface ProductProps {
     name: string
     brand: string
     reference: string
+    categoryPath: string[]
+    category: string
+    subcategory: string
     sellingPrice: number
     listPrice: number
 }
@@ -99,4 +102,22 @@ export interface Cart {
 
 export interface PropsCartSummary {
     items: Cart[]
+}
+
+export interface SearchResultProps {
+    products: ProductProps[]
+}
+
+export interface FilterProps {
+    title: string
+    products: ProductProps[]
+}
+
+export interface FiltersState {
+    filters: Filters
+    setFilters: (value: string , title: string) => void
+}
+
+export interface Filters {
+    [key: string]: string[]
 }

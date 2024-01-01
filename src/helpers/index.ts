@@ -1,3 +1,3 @@
 export * from './getDiscountPercentage'
-export * from './getProductById'
+export * from './getProduct'
 export * from './createLink'
