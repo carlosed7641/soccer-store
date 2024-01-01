@@ -1,4 +1,5 @@
-import { Total } from './'
+import { Link } from 'react-router-dom'
+import { Total } from './Total'
 import { PropsCartSummary } from '../../types'
 
 export const Summary = ({ items }: PropsCartSummary) => {
@@ -18,6 +19,7 @@ export const Summary = ({ items }: PropsCartSummary) => {
                 <Total items={items} />
             </div>
             <button className="bg-[color:var(--success)] rounded-lg py-2 text-[color:var(--bg-color-secondary)] font-bold">Finalizar compra</button>
+            <Link to="/" className="text-center underline font-bold text-[color:var(--success)] hidden lg:block">Buscar más productos</Link>
         </>
     )
 }

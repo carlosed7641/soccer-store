@@ -1,10 +1,11 @@
 export * from './transversal'
 export * from './product'
 export * from './shelf'
+export * from './search'
 
 export * from './LeaguesCarousel'
 export * from './MainSlider'
 export * from './PromisesList'
 export * from './PromoBanner'
-export * from './shelf/ProductList'
+export * from './ScrollTop'
 
