@@ -46,9 +46,26 @@ export const BREAKPOINTS: Breakpoints = {
 
 export const options = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
-
 export const HIDDEN_FILTERS = ['id', 'name', 'image', 'listPrice', 'reference', 'categoryPath', 'sellingPrice']
 
+export const SORT_OPTIONS = [
+    {
+        id: 'default',
+        value: 'Default'
+    },
+    {
+        id: 'name',
+        value: 'Nombre'
+    },
+    {
+        id: 'highest-price',
+        value: 'Precio más alto'
+    },
+    {
+        id: 'lowest-price',
+        value: 'Precio más bajo'
+    }  
+]
 
 
 /** Temporal */
@@ -59,7 +76,6 @@ export const products: ProductProps[] = [
         name: 'Camiseta Bayern Munich',
         brand: 'Adidas',
         reference: 'ABC123',
-        categoryPath: ['Camisetas', 'Bundesliga'],
         category: 'Camisetas',
         subcategory: 'Bundesliga',
         sellingPrice: 45_000,
@@ -71,7 +87,6 @@ export const products: ProductProps[] = [
         name: 'Camiseta Real Madrid',
         brand: 'Adidas',
         reference: 'ABC124',
-        categoryPath: ['Camisetas', 'La Liga'],
         category: 'Camisetas',
         subcategory: 'La Liga',
         sellingPrice: 85_000,
@@ -83,7 +98,6 @@ export const products: ProductProps[] = [
         name: 'Camiseta Paris Saint Germain',
         brand: 'Nike',
         reference: 'ABC125',
-        categoryPath: ['Camisetas', 'Ligue 1'],
         category: 'Camisetas',
         subcategory: 'Ligue 1',
         sellingPrice: 70_000,
@@ -95,7 +109,6 @@ export const products: ProductProps[] = [
         name: 'Camiseta Chelsea',
         brand: 'Nike',
         reference: 'ABC126',
-        categoryPath: ['Camisetas', 'Premier League'],
         category: 'Camisetas',
         subcategory: 'Premier League',
         sellingPrice: 60_000,
@@ -107,7 +120,6 @@ export const products: ProductProps[] = [
         name: 'Camiseta Manchester City',
         brand: 'Puma',
         reference: 'ABC127',
-        categoryPath: ['Camisetas', 'Premier League'],
         category: 'Camisetas',
         subcategory: 'Premier League',
         sellingPrice: 55_000,
@@ -119,7 +131,6 @@ export const products: ProductProps[] = [
         name: 'Camiseta Borussia Dortmund',
         brand: 'Puma',
         reference: 'ABC128',
-        categoryPath: ['Camisetas', 'Bundesliga'],
         category: 'Camisetas',
         subcategory: 'Bundesliga',
         sellingPrice: 105_000,
@@ -131,7 +142,6 @@ export const products: ProductProps[] = [
         name: 'Camiseta Barcelona',
         brand: 'Nike',
         reference: 'ABC129',
-        categoryPath: ['Camisetas', 'La Liga'],
         category: 'Camisetas',
         subcategory: 'La Liga',
         sellingPrice: 80_000,
@@ -143,7 +153,6 @@ export const products: ProductProps[] = [
         name: 'Camiseta Liverpool',
         brand: 'Nike',
         reference: 'ABC130',
-        categoryPath: ['Camisetas', 'Premier League'],
         category: 'Camisetas',
         subcategory: 'Premier League',
         sellingPrice: 75_000,
@@ -155,7 +164,6 @@ export const products: ProductProps[] = [
         name: 'Camiseta Ajax',
         brand: 'Adidas',
         reference: 'ABC131',
-        categoryPath: ['Camisetas', 'Otras ligas'],
         category: 'Camisetas',
         subcategory: 'Otras ligas',
         sellingPrice: 55_000,
@@ -167,7 +175,6 @@ export const products: ProductProps[] = [
         name: 'Camiseta Atlético de Madrid',
         brand: 'Nike',
         reference: 'ABC132',
-        categoryPath: ['Camisetas', 'La Liga'],
         category: 'Camisetas',
         subcategory: 'La Liga',
         sellingPrice: 65_000,
@@ -297,3 +304,27 @@ export const teams: ItemsProps[] = [
         link: 'https://media.api-sports.io/football/teams/194.png'
     }
 ]
+
+
+   // const { pathname, search } = useLocation()
+    // const path = pathname + search.split('&')[0]
+    // const navigate = useNavigate()
+
+
+    // useEffect(() => {
+
+    //     const query = Object.keys(filters).map(key => {
+
+    //         const values = filters[key].map(value => encodeURIComponent((value.toLocaleLowerCase().replace(/\s+/g, '-')))).join('/')
+    //         return values ? `${key}=${values}` : ''
+
+    //     }).join('&')
+
+
+    //     if (!query) return navigate(path)
+
+    //     const url = `${path}${`&${query}`}`
+
+    //     navigate(url)
+
+    // }, [path, filters, navigate])

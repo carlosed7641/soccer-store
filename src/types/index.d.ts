@@ -1,12 +1,12 @@
 import React from 'react'
 
-export interface Category {
+interface Category {
     id: number
     name: string
 }
 
-export interface CategoriesResponse {
-    categories: Category[]
+interface CategoriesResponse {
+    mainSubcategories: Category[]
 }
 
 interface SourceImages {
@@ -14,7 +14,7 @@ interface SourceImages {
     mobile: string
 }
 
-export interface Banner {
+interface Banner {
     id: number
     alt: string
     url: string
@@ -22,11 +22,11 @@ export interface Banner {
     src: SourceImages
 }
 
-export interface BannersResponse {
+interface BannersResponse {
     banners: Banner[]
 }
 
-export interface ListProps {
+interface ListProps {
     name: string
     classes: {
         listItem: string
@@ -35,11 +35,11 @@ export interface ListProps {
     }
 }
 
-export interface UseFetchDataProps<T> {
+interface UseFetchDataProps<T> {
     fetchDataFunction: () => Promise<T>
 }
 
-export interface SliderSettings {
+interface SliderSettings {
     infinite: boolean
     dots: boolean
     slidesToShow: number
@@ -49,33 +49,32 @@ export interface SliderSettings {
     autoplaySpeed: number
 }
 
-export interface PromiseItemProps {
+interface PromiseItemProps {
     title: string
     subtitle: string
     idx?: number
     icon: React.ReactNode
 }
 
-export interface ProductProps {
+interface ProductProps {
     id: number
     image: string
     name: string
     brand: string
     reference: string
-    categoryPath: string[]
     category: string
     subcategory: string
     sellingPrice: number
     listPrice: number
 }
 
-export interface DiscountTagProps {
+interface DiscountTagProps {
    price: number
    priceWithDiscount: number
    fontSize?: string
 }
 
-export interface ItemsProps  {
+interface ItemsProps  {
     id: number
     name: string
     link: string
@@ -85,39 +84,40 @@ interface FooterItems  {
     link: string
 }
 
-export interface FooterItemsProps {
+interface FooterItemsProps {
     title: string
     items: FooterItems[]
 }
 
-export interface Breakpoints {
+interface Breakpoints {
     md: number
     lg: number
 }
 
-export interface Cart {
+interface Cart {
     product: ProductProps
     quantity: number
 }
 
-export interface PropsCartSummary {
+interface PropsCartSummary {
     items: Cart[]
 }
 
-export interface SearchResultProps {
-    products: ProductProps[]
-}
 
-export interface FilterProps {
-    title: string
-    products: ProductProps[]
-}
-
-export interface FiltersState {
+interface FiltersState {
     filters: Filters
+    activeFilter: string
+    showFilters: boolean
+    setActiveFilter: (activeFilter: string) => void
+    setShowFilters: (showFilters: boolean) => void
+    clearFilters: () => void
     setFilters: (value: string , title: string) => void
 }
 
-export interface Filters {
+interface Filters {
     [key: string]: string[]
+}
+interface FilterValuesProps {
+    filter: string
+    isMobile?: boolean
 }

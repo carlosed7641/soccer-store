@@ -1,17 +1,13 @@
-import { Filters, ProductProps } from '../types'
 import { products } from '../utils'
+import { Filters, ProductProps } from '../types'
 
-export const getProductById = (id: string) => {
-    const product = products.find(product => product.id === Number(id))
+export const getProductById = (id: string) => products.find(product => product.id === Number(id))
 
-    return product
-}
+export const getProductByName = (name: string) => products.filter(product => product.name.toLowerCase().includes(name.toLowerCase()))
 
-export const getProductByName = (name: string) => {
-    const product = products.filter(product => product.name.toLowerCase().includes(name.toLowerCase()))
+export const getProductsByCategory = (category: string) =>  products.filter(product => product.category.toLowerCase() === category.toLowerCase())
 
-    return product
-}
+export const getProductsBySubcategory = (subcategory: string) => products.filter(product => product.subcategory.toLowerCase() === subcategory.toLowerCase())
 
 export const getFilteredProducts = (products: ProductProps[], filters: Filters) => {
 
@@ -36,13 +32,8 @@ export const getFilteredProducts = (products: ProductProps[], filters: Filters) 
     })
 
     return filteredProducts
-
+     
 }
-
-// export const getArrayWithoutImpossibleFiltersValues = (products: ProductProps[], filters: Filters) => {
-
-// }
-
 
 export const getPriceRanges = (filteredProducts: ProductProps[]) => {
 

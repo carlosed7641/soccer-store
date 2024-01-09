@@ -6,7 +6,9 @@ export const ScrollToTop = () => {
   const { pathname } = useLocation()
 
   useLayoutEffect(() => {
-    window.scrollTo(0, 0)
+    setTimeout(() => {
+      window.scrollTo(0, 0)
+    }, 200)
   }, [pathname])
 
   return null

@@ -1,26 +1,35 @@
-import Range from '@mui/material/Slider'
 import { useEffect, useState } from 'react'
-import { useFiltersStore } from '../../../store'
+import Range from '@mui/material/Slider'
+import { useFiltersStore, useSearchProductStore } from '../../../store'
+import { getPriceRanges } from '../../../helpers'
 
-interface PriceRangeProps {
-    min: number
-    max: number
-}
+export const PriceRange = () => {
 
-export const PriceRange = ({ min, max }: PriceRangeProps) => {
-
-    const [value, setValue] = useState([min, max])
-    const { setFilters } = useFiltersStore()
+    const [value, setValue] = useState<number[]>([])
+    const { setFilters, filters } = useFiltersStore()
+    const { products } = useSearchProductStore()
+    const { min, max } = getPriceRanges(products)
 
     const handleChange = (_: Event, newValue: number | number[]) => {
-        setValue(newValue as number[])
         setFilters(newValue.toString(), 'price')
     }
 
-    useEffect(() => setValue([min, max]), [min, max])
+    useEffect(() => {
+        if (Object.prototype.hasOwnProperty.call(filters, 'price')) {
+
+            const value = filters.price[0].split(',').map((v: string) => parseInt(v))
+
+            if (value[0] === min && value[1] === max) setFilters('', 'price')
+            
+            setValue(value)
+
+        } else setValue([min, max])
+
+    }, [filters, setFilters, min, max])
+
 
     return (
-        <div className="py-3 flex flex-col gap-3">
+        <div className="py-3 flex flex-col gap-1">
             <span className="font-bold block">Rango de precios</span>
             <Range
                 size="small"
@@ -31,9 +40,12 @@ export const PriceRange = ({ min, max }: PriceRangeProps) => {
                 valueLabelDisplay="auto"
                 style={{ color: 'var(--success)', cursor: 'ew-resize' }}
             />
-            <div className="flex gap-3 justify-center">
+            <div className="flex justify-center">
                 {value.map((v, index) => (
-                    <span key={index}>${v.toLocaleString("ES-es")}</span>
+                    <p key={index}>
+                        <span>${v.toLocaleString("ES-es")}</span>
+                        {index === 0 && <span className="mx-1">-</span>}
+                    </p>
                 ))}
             </div>
         </div>

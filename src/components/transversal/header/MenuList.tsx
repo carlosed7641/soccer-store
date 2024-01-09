@@ -6,7 +6,7 @@ import { createLink } from '../../../helpers'
 export const MenuList: FC<ListProps> = ({name, classes}) => {
     return (
         <li className={classes.listItem}>
-            <Link to={`/${createLink(name)}`} className={classes.link}>
+            <Link to={createLink(`/c/camisetas/${name}`)} className={classes.link}>
                 <span className={classes.linkText}>{name}</span>
             </Link>
         </li>

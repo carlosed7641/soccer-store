@@ -1,3 +1,5 @@
 export * from './useFetchData'
 export * from './useResize'
 export * from './useQuery'
+export * from './useFilteredProducts'
+export * from './useClickOutside'

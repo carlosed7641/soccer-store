@@ -24,7 +24,7 @@ export const Header = () => {
           <MenuGeneralOptions />
         </div>
       </div>
-      <nav className={`bg-[color:var(--bg-color-secondary)] h-full fw-full flex flex-col justify-between ${isMenuOpen ? '' : 'hidden'}`.trim()}>
+      <nav className={`bg-[color:var(--bg-color-secondary)] h-full lg:hidden fw-full flex flex-col justify-between ${isMenuOpen ? '' : 'hidden'}`.trim()}>
         <NavMobileMenu />
       </nav>
       <BackToTopButton />

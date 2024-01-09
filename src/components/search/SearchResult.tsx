@@ -1,47 +1,38 @@
-import { Product } from '../'
-import { Filters } from './Filters'
-import { getFilteredProducts, getProductByName } from '../../helpers'
-import { useFiltersStore } from '../../store'
+import { useEffect } from 'react'
+import { Filters, SearchQuantity } from './'
+import { SortDropdown } from './filters/index'
+import { useSearchProductStore } from '../../store'
+import { MobileOptions } from './MobileOptions'
+import { ProductsResult } from './ProductsResult'
+import { useFilteredProducts } from '../../hooks'
 
-export const SearchResult = ({ search }: { search: string }) => {
+export const SearchResult = () => {
 
-    const { filters } = useFiltersStore()
+    const { products, filteredProducts, sort, setSort } = useSearchProductStore()
 
-    const products = getProductByName(search) || []
-    const filteredProducts = getFilteredProducts(products, filters)
+    useFilteredProducts(products, sort)
+
+    useEffect(() => setSort('default'), [products, setSort])
+
     return (
         <>
-            {products.length > 0 &&
-                <div>
-                    <span className="block my-3 text-[color:var(--text-secondary)]">
-                        {
-                            `${filteredProducts.length > 0 ?
-                                `${filteredProducts.length === 1 ? '1 productos encontrado' : `${filteredProducts.length} productos encontrados`}`
-                                : 'Ningún producto encontrado'}`
-                        }
-                    </span>
-                    <div className="flex">
-                        <Filters products={products} />
-                        <div className="lg:w-[80%]">
-                            {
-
-                                filteredProducts.length > 0 ?
-                                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 w-full px-4">
-                                        {
-                                            filteredProducts.map((product) => (
-                                                <Product {...product} key={product.id} />
-                                            ))}
-
-                                    </div>
-                                    : 
-                                    <div className="flex items-center justify-center h-full">
-                                        <span className="text-2xl">No se encontraron productos con los filtros seleccionados</span>
-                                    </div>
-                            }
+            <div className="flex flex-col lg:flex-row justify-between lg:flex lg: bg-[color:var(--bg-color)]">
+                <SearchQuantity />
+                <MobileOptions />
+                {
+                    filteredProducts.length > 0 &&
+                    <div className="hidden lg:flex items-center flex-col">
+                        <div className="my-3 flex gap-2">
+                            <span className="block font-bold">Ordenar por:</span>
+                            <SortDropdown />
                         </div>
                     </div>
-                </div>
-            }
+                }
+            </div>
+            <div className="flex gap-4">
+                <Filters />
+                <ProductsResult />
+            </div>
         </>
     )
 }

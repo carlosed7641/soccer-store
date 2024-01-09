@@ -2,15 +2,14 @@ import { Link } from 'react-router-dom'
 import { PiUserCircleLight } from 'react-icons/pi'
 import { HiOutlineHome } from 'react-icons/hi2'
 import { MdOutlineLocalOffer } from 'react-icons/md'
-import { IoShirtOutline } from 'react-icons/io5'
-import { getCategories } from '../../../api/categories'
+import { getMainSubCategories } from '../../../api/mainSubcategories'
 import { Category } from '../../../types'
 import { MenuList } from './MenuList'
 import { useFetchData } from '../../../hooks/useFetchData'
 
 export const NavMobileMenu = () => {
 
-    const { data: categories, loading } = useFetchData({fetchDataFunction: getCategories})
+    const { data: mainSubcategories, loading } = useFetchData({fetchDataFunction: getMainSubCategories})
 
     return (
         <>
@@ -42,12 +41,8 @@ export const NavMobileMenu = () => {
                 </li>
             </ul>
             <ul className="px-4 py-2">
-                <div className="flex items-center gap-2 p-3">
-                    <IoShirtOutline size={20} />
-                    <p className="text-sm">Categorías</p>
-                </div>
                 {loading ? 'Cargando...' :
-                    categories?.map((props: Category) => (
+                    mainSubcategories?.map((props: Category) => (
                         <MenuList name={props.name}
                             classes={{ listItem: 'leading-5 p-3', link: '', linkText: 'text-sm' }}
                             key={props.id} />
