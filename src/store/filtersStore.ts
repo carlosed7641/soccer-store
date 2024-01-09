@@ -3,11 +3,16 @@ import { Filters, FiltersState } from '../types'
 
 export const useFiltersStore = create<FiltersState>(set => ({
     filters: {},
+    activeFilter: '',
+    showFilters: false,
+    clearFilters: () => set({ filters: {} }),
+    setActiveFilter: (activeFilter) => set({ activeFilter }),
+    setShowFilters: (showFilters) => set({ showFilters }),
     setFilters: (value, title) =>
         set(state => {       
-            const existingValues = state.filters[title] || []
+            const existingValues = state.filters[title] || [] 
             const updatedValues = 
-                title === 'price' ? [value] :
+                title === 'price' ? (!value.length ? [] : [value]) :
                 existingValues.includes(value)
                     ? existingValues.filter(existingValue => existingValue !== value)
                     : [...existingValues, value]

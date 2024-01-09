@@ -1,3 +1,5 @@
 export * from './getDiscountPercentage'
 export * from './getProduct'
 export * from './createLink'
+export * from './sortProducts'
+export * from './decodeParam'

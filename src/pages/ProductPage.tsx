@@ -1,22 +1,23 @@
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { IoHomeOutline } from 'react-icons/io5'
 import { Toast } from '../components/transversal/Toast'
 import { Layout } from '../layout'
 import { PromoBanner } from '../components'
 import { ProductImage, ProductInfo, ProductPrice, ProductQuantity, AddToCartButton } from '../components/product'
 import { getProductById } from '../helpers/getProduct'
-import { IoHomeOutline } from 'react-icons/io5'
+import { createLink } from '../helpers'
 
 
 export const ProductPage = () => {
 
   const [quantity, setQuantity] = useState(1)
- 
+
   const { id } = useParams()
-  if (!id) return  <Navigate to="/" />
+  if (!id) return <Navigate to="/" />
 
   const product = getProductById(id)
-  if (!product) return  <Navigate to="/" />
+  if (!product) return <Navigate to="/" />
 
 
   return (
@@ -32,20 +33,21 @@ export const ProductPage = () => {
             </Link>
             <span className="text-[color:var(--text-color)] text-xs lg:text-base">/</span>
           </div>
-         
-          {
-            product.categoryPath.map(category => (
-              <div className="flex gap-2" key={category}>
-                <Link
-                  to={`/${category}`}
-                  className="text-[color:var(--success)] underline text-xs lg:text-base"
-                >
-                  {category}
-                </Link>
-                <span className="text-[color:var(--text-color)] text-xs lg:text-base">/</span>
-              </div>
-            ))
-          }
+          <div className="flex gap-2" key={product.category}>
+              <Link
+                to={createLink(`/c/${product.category}`)}
+                className="text-[color:var(--success)] underline text-xs lg:text-base">
+                {product.category}
+              </Link>
+              <span className="text-[color:var(--text-color)] text-xs lg:text-base">/</span>
+              <Link
+                to={createLink(`/c/${product.category}/${product.subcategory}`)}
+                className="text-[color:var(--success)] underline text-xs lg:text-base">
+                {product.subcategory}
+              </Link>
+              <span className="text-[color:var(--text-color)] text-xs lg:text-base">/</span>
+          </div>
+
           <span className="text-[color:var(--text-color)] text-xs lg:text-base">{product.name}</span>
         </div>
         <div className="flex m-auto gap-4 flex-col lg:flex-row">
