@@ -1,6 +1,7 @@
 import { IoCloseOutline } from 'react-icons/io5'
 import { PiCaretRightBold } from 'react-icons/pi'
 import { useFiltersStore } from '../../../store'
+import { translations } from '../../../utils'
 
 export const MobileFilterHeader = () => {
 
@@ -20,7 +21,7 @@ export const MobileFilterHeader = () => {
                     <div className="flex items-center gap-2">
                         <span className="text-xl underline" onClick={() => setActiveFilter('')}>Filtros</span>
                         <PiCaretRightBold />
-                        <span className="text-xl">{activeFilter.charAt(0).toUpperCase() + activeFilter.slice(1)}</span>
+                        <span className="text-xl">{translations[activeFilter]}</span>
                     </div>
                     <div className="cursor-pointer" onClick={() => setShowFilters(false)} >
                         <IoCloseOutline size={25} />

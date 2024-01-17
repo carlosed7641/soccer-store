@@ -1,5 +1,5 @@
 import { Settings } from 'react-slick'
-import { Breakpoints, FooterItemsProps, ItemsProps, ProductProps } from '../types'
+import { Breakpoints, FooterItemsProps, ItemsProps, ProductProps, Translations } from '../types'
 
 export const MAIN_SLIDER_SETTINGS: Settings = {
     infinite: true,
@@ -67,6 +67,14 @@ export const SORT_OPTIONS = [
     }  
 ]
 
+export const translations: Translations = {
+    brand: 'Marca',
+    category: 'Categoría',
+    subcategory: 'Subcategoría',
+    price: 'Precio',
+    size: 'Talla',
+    color: 'Color'
+}
 
 /** Temporal */
 export const products: ProductProps[] = [
