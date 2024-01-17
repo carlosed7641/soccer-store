@@ -1,14 +1,15 @@
 import { useEffect } from 'react'
-import { Navigate } from 'react-router-dom'
 import { useFiltersStore } from '../store'
 import { Layout } from '../layout'
 import { SearchResult } from '../components'
 import { useQuery } from '../hooks/useQuery'
 import { getProductByName } from '../helpers'
 import { useSearchProductStore } from '../store/searchStore'
+import { useLocation } from 'react-router-dom'
 
 export const SearchPage = () => {
 
+  const { pathname } = useLocation()
   const { clearFilters } = useFiltersStore()
   const { products, setProducts } = useSearchProductStore()
   const query = useQuery()
@@ -22,7 +23,7 @@ export const SearchPage = () => {
 
   }, [search, setProducts, clearFilters])
 
-  if (!search) return <Navigate to="/" />
+  if (!search || pathname.slice(1) !== search) return <h1>404</h1>
 
   return (
     products.length > 0 ?

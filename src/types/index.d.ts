@@ -121,3 +121,7 @@ interface FilterValuesProps {
     filter: string
     isMobile?: boolean
 }
+
+interface Translations {
+    [key: string]: string
+}

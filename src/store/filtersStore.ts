@@ -12,7 +12,7 @@ export const useFiltersStore = create<FiltersState>(set => ({
         set(state => {       
             const existingValues = state.filters[title] || [] 
             const updatedValues = 
-                title === 'price' ? (!value.length ? [] : [value]) :
+                title === 'price' ? (!value.length || value === existingValues[0]  ? [] : [value]) :
                 existingValues.includes(value)
                     ? existingValues.filter(existingValue => existingValue !== value)
                     : [...existingValues, value]

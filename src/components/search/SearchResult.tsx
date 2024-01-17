@@ -1,17 +1,17 @@
 import { useEffect } from 'react'
-import { Filters, SearchQuantity } from './'
-import { SortDropdown } from './filters/index'
 import { useSearchProductStore } from '../../store'
+import { Filters, SearchQuantity } from './index'
+import { SortDropdown } from './filters/index'
 import { MobileOptions } from './MobileOptions'
 import { ProductsResult } from './ProductsResult'
-import { useFilteredProducts } from '../../hooks'
+import { useFilteredProducts, useURLFilters } from '../../hooks'
 
 export const SearchResult = () => {
 
     const { products, filteredProducts, sort, setSort } = useSearchProductStore()
 
     useFilteredProducts(products, sort)
-
+    useURLFilters()
     useEffect(() => setSort('default'), [products, setSort])
 
     return (
