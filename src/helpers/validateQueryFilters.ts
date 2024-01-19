@@ -1,0 +1,34 @@
+import { validatePriceRange } from './index'
+import { HIDDEN_FILTERS, products } from '../utils'
+
+export const filterOutBadFilters = (urlQuery: string[]) => {
+
+    return urlQuery.filter(filter => (
+        filter.includes('=') && filter.slice(filter.indexOf('=') + 1).length > 0
+    ))
+    
+}
+
+export const getValidURLFilters = (urlFilters: string[]) => {
+
+    return urlFilters.map(filter => {
+
+        const [key, values] = filter.split('=')
+
+        // To filter out bad keys
+        if (key !== 'price' && (!Object.keys(products[0]).includes(key) || HIDDEN_FILTERS.includes(key))) return
+
+        if (key === 'price') {
+            const isValidPrice = validatePriceRange(values)
+            if (!isValidPrice) return
+        }
+
+        const valuesArray = values.split('/').map(value => decodeURIComponent(value.replace(/-/g, ' ')))
+
+        return {
+            [key]: valuesArray
+        }
+
+    }).reduce((acc, curr) => ({ ...acc, ...curr }), {})
+
+}
