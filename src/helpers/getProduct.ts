@@ -19,12 +19,11 @@ export const getFilteredProducts = (products: ProductProps[], filters: Filters) 
 
         for (const key in filters) {
             if (key === 'price') {
+
                 const [min, max] = filters[key][0].split(',').map(Number)
                 if (product.sellingPrice < min || product.sellingPrice > max) return false
-            } else {
-                if (!filters[key].includes(String(product[key as keyof ProductProps]))) return false
-            }
 
+            } else if (!filters[key].includes(String(product[key as keyof ProductProps]))) return false
         }
 
         return true

@@ -2,205 +2,113 @@ import { useEffect, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useFiltersStore } from '../store'
 import { useFiltersQuery } from './index'
-import { HIDDEN_FILTERS, products } from '../utils'
-import { Filters as FiltersType } from '../types'
+import { findChangedFilter, filterOutBadFilters, getValidURLFilters } from '../helpers'
 
 export const useURLFilters = () => {
 
-    const { filters, setFilters, clearFilters } = useFiltersStore()
+    const [stopProgagation, setStopProgagation] = useState(false)
     const navigate = useNavigate()
     const { pathname, search } = useLocation()
-    const { filtersQuery } = useFiltersQuery()
     const { search: searchPage } = useParams()
+    const { filtersQuery } = useFiltersQuery()
+    const { filters, setFilters, clearFilters } = useFiltersStore()
 
-    const [stopProgagation, setStopProgagation] = useState(false)
-
+    // To set the filters from the url when coming from the URL
     useEffect(() => {
 
+        const pathWithoutFilters = searchPage ? pathname + search.split('&')[0] : pathname
+
+        // To validate if the url is without filters to avoid going to the same path
+        if (searchPage && pathname + search.split('&')[0] === pathname + search) return
+        else if (pathname + search === pathname) return
+
+        // For cleaned the last filter on the URL when coming from the URL
+        if (!Object.keys(filters).length && stopProgagation) return navigate(pathWithoutFilters)
+
         // To avoid infinite loop
-        if (searchPage && pathname + search.split('&')[0] === pathname + search) {
-            return
-        } else {
-            if (pathname + search === pathname) return
-        }
-
-        if (!Object.keys(filters).length && stopProgagation) return navigate(searchPage ? pathname + search.split('&')[0] : pathname)
-
         if (stopProgagation) return
 
         const urlQuery = searchPage ? search.split('&').slice(1) : search.slice(1).split('&')
 
+        // To filter out bad filters
+        const urlQueryFilters = filterOutBadFilters(urlQuery)
 
-        // To filter the bad filters
-        const urlQueryFilters = urlQuery.filter(filter => (
-            filter.includes('=') && filter.slice(filter.indexOf('=') + 1).length > 0
-        ))
+        if (!urlQueryFilters.length) return navigate(pathWithoutFilters)
 
-        if (!urlQueryFilters.length) {
+        const urlFilters = getValidURLFilters(urlQueryFilters)
 
-            if (searchPage && pathname + search.split('&')[0] === pathname + search) return
-            else if (pathname + search === pathname) return
-
-            return navigate(searchPage ? pathname + search.split('&')[0] : pathname)
-        }
-
-        const urlFilters = urlQueryFilters.map(filter => {
-
-            const [key, values] = filter.split('=')
-
-            if (key !== 'price' && (!Object.keys(products[0]).includes(key) || HIDDEN_FILTERS.includes(key))) return
-
-            if (key === 'price') {
-                const decodedPrice = decodeURIComponent(values)
-                if (decodedPrice.includes(',')) {
-                    const [min, max] = decodedPrice.split(',')
-                    if (Number(min) <= 0 || Number(max) <= 0) return
-                    if (Number.isNaN(Number(min)) || Number.isNaN(Number(max))) return
-                } else return
-            }
-
-            const valuesArray = values.split('/').map(value => decodeURIComponent(value.replace(/-/g, ' ')))
-            return {
-                [key]: valuesArray
-            }
-        }).reduce((acc, curr) => ({ ...acc, ...curr }), {})
-
+        // To avoid infinite loop - {} === {}
         if (JSON.stringify(urlFilters) === JSON.stringify(filters)) return
 
+        setStopProgagation(true)
+
+        // To set the filters from the url
         for (const key in urlFilters) {
 
             const values = urlFilters[key]
 
             for (const value of values) {
-                setStopProgagation(true)
+
                 setFilters(value, key)
             }
 
         }
 
-    }, [filters])
+    }, [filters]) // eslint-disable-line react-hooks/exhaustive-deps
 
+    // To navigate to the url when the filters change
     useEffect(() => {
 
-        //const fullPath = pathname + search
         const pathWithoutFilters = searchPage ? pathname + search.split('&')[0] : pathname
         const pathWithNewFilter = searchPage ? `${pathWithoutFilters}&${filtersQuery}` : `${pathWithoutFilters}?${filtersQuery}`
         const newFiltersQuery = searchPage ? search.split('&').slice(1).join('&') : search.slice(1).split('&').join('&')
 
         if (!filtersQuery.length) return
-        // // When filter is added or removed   
+
+        // To validate if the url has the same filters to avoid going to the same path
         if (newFiltersQuery === filtersQuery) return
 
+        // To avoid infinite loop
         setStopProgagation(true)
+
         navigate(pathWithNewFilter)
 
-    }, [filtersQuery])
+    }, [filtersQuery]) // eslint-disable-line react-hooks/exhaustive-deps
 
+    // To add or clear the filters when the url changes
     useEffect(() => {
 
         const urlQuery = searchPage ? search.split('&').slice(1) : search.slice(1).split('&')
 
         // To filter the bad filters
-        const urlQueryFilters = urlQuery.filter(filter => (
-            filter.includes('=') && filter.slice(filter.indexOf('=') + 1).length > 0
-        ))
+        const urlQueryFilters = filterOutBadFilters(urlQuery)
 
         if (!urlQueryFilters.length) return clearFilters()
 
-        // To get the filters from the url in an object
-        const urlFilters = urlQueryFilters.map(filter => {
-            const [key, values] = filter.split('=')
-            const valuesArray = values.split('/').map(value => decodeURIComponent(value.replace(/-/g, ' ')))
-            return {
-                [key]: valuesArray
-            }
-        }).reduce((acc, curr) => ({ ...acc, ...curr }), {})
+        const urlFilters = getValidURLFilters(urlQueryFilters)
 
         if (!urlFilters) return
 
-        const removedFilter = findRemovedFilter(urlFilters)
+        const addedFilter = findChangedFilter(urlFilters, filters)
+        const removedFilter = findChangedFilter(filters, urlFilters)
 
-        if (!removedFilter.length) return
+        if (addedFilter.length > 0) {
 
-        const value = removedFilter[1]
-        const key = removedFilter[0]
+            const value = addedFilter[1]
+            const key = addedFilter[0]
 
-        // To clear the removed filter
-        setFilters(value, key)
-
-    }, [search])
-
-    useEffect(() => {
-
-        const urlQuery = searchPage ? search.split('&').slice(1) : search.slice(1).split('&')
-
-        // To filter the bad filters
-        const urlQueryFilters = urlQuery.filter(filter => (
-            filter.includes('=') && filter.slice(filter.indexOf('=') + 1).length > 0
-        ))
-
-        if (!urlQueryFilters.length) return clearFilters()
-
-        // To get the filters from the url in an object
-        const urlFilters = urlQueryFilters.map(filter => {
-            const [key, values] = filter.split('=')
-            const valuesArray = values.split('/').map(value => decodeURIComponent(value.replace(/-/g, ' ')))
-            return {
-                [key]: valuesArray
-            }
-        }).reduce((acc, curr) => ({ ...acc, ...curr }), {})
-
-        const addedFilter = findAddedFilter(urlFilters)
-
-        if (!addedFilter.length) return
-
-        const value = addedFilter[1]
-        const key = addedFilter[0]
-
-        // To clear the removed filter
-        setFilters(value, key)
-
-    }, [search])
-
-    const findRemovedFilter = (filter: FiltersType) => {
-
-        const removedFilter = []
-
-        for (const key in filters) {
-
-            // If the filter is not in the url
-            if (!(key in filter)) {
-                removedFilter.push(key, ...filters[key])
-            } else {
-                // If the filter is in the url but the value is not
-                const valueDifference = filters[key].filter(value => !filter[key].includes(value))
-                if (valueDifference.length > 0) {
-                    removedFilter.push(key, ...valueDifference)
-                }
-            }
+            setFilters(value, key)
         }
 
-        return removedFilter
-    }
+        if (removedFilter.length > 0) {
 
-    const findAddedFilter = (filter: FiltersType) => {
+            const value = removedFilter[1]
+            const key = removedFilter[0]
 
-        const removedFilter = []
-
-        for (const key in filter) {
-
-            // If the filter is not in the url
-            if (!(key in filters)) {
-                removedFilter.push(key, ...filter[key])
-            } else {
-                // If the filter is in the url but the value is not
-                const valueDifference = filter[key].filter(value => !filters[key].includes(value))
-                if (valueDifference.length > 0) {
-                    removedFilter.push(key, ...valueDifference)
-                }
-            }
+            setFilters(value, key)
         }
 
-        return removedFilter
-    }
+    }, [search]) // eslint-disable-line react-hooks/exhaustive-deps
+
+
 }
