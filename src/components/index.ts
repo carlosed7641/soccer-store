@@ -1,3 +1,4 @@
+export * from './checkout'
 export * from './transversal'
 export * from './product'
 export * from './shelf'

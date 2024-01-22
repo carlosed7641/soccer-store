@@ -10,7 +10,7 @@ export const CartButton = () => {
     const { width } = useResize()
 
     return (
-        <Link to="/cart" className="relative">
+        <Link to="/checkout#cart" className="relative">
             <PiShoppingCartLight size={width >= BREAKPOINTS.lg ? 33 : 25} />
             {
                 items.length > 0 &&

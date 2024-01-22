@@ -1,9 +1,8 @@
 import { FC } from 'react'
 import { Link } from 'react-router-dom'
-import { createLink } from '../../helpers'
-import { Cart } from '../../types'
-import { Quantity, ShippingDisclaimer, DeleteButton } from './'
-
+import { createLink } from '../../../helpers'
+import { Cart } from '../../../types'
+import { Quantity, ShippingDisclaimer, DeleteButton } from '../index'
 
 export const CartItem: FC<Cart> = ({ product, quantity }) => {
 
@@ -24,7 +23,10 @@ export const CartItem: FC<Cart> = ({ product, quantity }) => {
                     <span className="block min-w-[220px]">{product.name}</span>
                 </Link>
                 <div className="flex items-center justify-between w-full">
-                    <Quantity id={product.id} quantity={quantity} />
+                    <Quantity 
+                        id={product.id} 
+                        quantity={quantity} 
+                    />
                     <span className="font-bold order-1 md:order-2">${(product.sellingPrice * quantity).toLocaleString('ES-es')}</span>
                     <DeleteButton id={product.id} />
                 </div>
@@ -33,4 +35,5 @@ export const CartItem: FC<Cart> = ({ product, quantity }) => {
             <ShippingDisclaimer />
         </div>
     )
+
 }

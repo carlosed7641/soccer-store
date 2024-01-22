@@ -1,0 +1,17 @@
+import { useCartStore } from '../../../store'
+import { CartItem, EmptyCart } from './'
+
+export const CartContainer = () => {
+
+    const { items } = useCartStore()
+
+    return (
+        <>
+            {
+                items.length > 0
+                    ? items.map(item => <CartItem {...item} key={item.product.id} />)
+                    : <EmptyCart />
+            }
+        </>
+    )
+}

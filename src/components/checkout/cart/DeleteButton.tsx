@@ -1,6 +1,5 @@
 import { RiDeleteBin5Line } from 'react-icons/ri'
-import { useCartStore } from '../../store/cartStore'
-
+import { useCartStore } from '../../../store'
 
 export const DeleteButton = ({ id }: { id: number }) => {
 

@@ -1,7 +1,7 @@
 
 import { useState } from 'react'
-import { useCartStore } from '../../store/cartStore'
-import { options } from '../../utils'
+import { useCartStore } from '../../../store/cartStore'
+import { options } from '../../../utils'
 
 interface Props {
     id: number
@@ -27,12 +27,12 @@ export const Quantity = ({ id, quantity }: Props) => {
         <div className="order-2 md:order-1">
             {
                 quantity >= 10 ?
-                    <input type="number" 
-                    min={1}
-                    className="border p-1.5 rounded-md w-20 text-center" 
-                    value={value} 
-                    onChange={handleInputChange}
-                    onBlur={()=> updateQuantity(id, value)}/>
+                    <input type="number"
+                        min={1}
+                        className="border p-1.5 rounded-md w-20 text-center"
+                        value={value}
+                        onChange={handleInputChange}
+                        onBlur={() => updateQuantity(id, value)} />
                     :
                     <select className="border p-1.5 rounded-md w-20 text-center cursor-pointer" value={value} onChange={handleSelectChange}>
                         {options.map((option, index) => (
