@@ -1,7 +1,6 @@
 import { useCartStore } from '../store'
 import { Layout } from '../layout'
 import {  CartContainer, StepsContainer, SummaryContainer } from '../components'
-
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { validHash } from '../utils'
@@ -9,7 +8,6 @@ import { validHash } from '../utils'
 export const CheckoutPage = () => {
 
   const { items } = useCartStore()
-
   const { hash } = useLocation()
   const navigate = useNavigate()
   const [hashState, setHashState] = useState('')
@@ -21,14 +19,15 @@ export const CheckoutPage = () => {
 
     const isValidHash = validHash.includes(hash)
 
-    if (!hash.length || !isValidHash) return navigate('#cart')
-
     if (hash === '#cart') return 
+
+    if (!hash.length) return navigate('#cart')
+
+    if (!isValidHash || !items.length) return navigate(-1)
 
     setHashState(hash)
 
   }, [hash, navigate, items])
-
 
   return (
     <Layout>

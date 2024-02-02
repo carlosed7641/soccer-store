@@ -6,6 +6,6 @@ interface CheckoutStepsState {
 }
 
 export const useCheckoutStepsStore = create<CheckoutStepsState>(set => ({
-    step: 3,
+    step: 1,
     setStep: step => set({ step })
 }))
