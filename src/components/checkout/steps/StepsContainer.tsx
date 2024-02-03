@@ -29,22 +29,22 @@ export const StepsContainer = () => {
                     <input className="border p-1.5 rounded-md" type="email" id="email" />
                   </div>
                 </section>
-                <section className="flex py-5 gap-3">
-                  <div className="flex flex-col w-1/2">
+                <section className="flex flex-col md:flex-row py-5 gap-3">
+                  <div className="flex flex-col w-full md:w-1/2">
                     <label className="cursor-pointer pb-2 font-bold" htmlFor="name">Nombre/s</label>
                     <input className="border p-1.5 rounded-md" type="text" id="name" />
                   </div>
-                  <div className="flex flex-col w-1/2">
+                  <div className="flex flex-col w-full md:w-1/2">
                     <label className="cursor-pointer pb-2 font-bold" htmlFor="surname">Apellidos</label>
                     <input className="border p-1.5 rounded-md" type="text" id="surname" />
                   </div>
                 </section>
-                <section className="flex py-5 gap-3">
-                  <div className="flex flex-col w-1/2">
+                <section className="flex flex-col md:flex-row py-5 gap-3">
+                  <div className="flex flex-col w-full md:w-1/2">
                     <label className="cursor-pointer pb-2 font-bold" htmlFor="id">Cédula</label>
                     <input className="border p-1.5 rounded-md" type="number" id="id" />
                   </div>
-                  <div className="flex flex-col w-1/2">
+                  <div className="flex flex-col w-full md:w-1/2">
                     <label className="cursor-pointer pb-2 font-bold" htmlFor="phone">Teléfono</label>
                     <input className="border p-1.5 rounded-md" type="number" id="phone" />
                   </div>
@@ -55,8 +55,8 @@ export const StepsContainer = () => {
                     <label className="cursor-pointer" htmlFor="terms">Acepto los <Link to="/" target="_blank" className="underline text-[color:var(--success)]">términos y condiciones</Link> de Soccer Store</label>
                   </div>
                 </section>
-                <section className="flex py-5 justify-end">
-                  <button onClick={handleNextStep} className="w-1/3 flex justify-center items-center bg-[color:var(--success)] rounded-md text-white py-2 font-bold">Continuar</button>
+                <section className="flex justify-end">
+                  <button onClick={handleNextStep} className="w-full lg:w-1/3 flex justify-center items-center bg-[color:var(--success)] rounded-md text-white py-2 font-bold">Continuar</button>
                 </section>
               </form>
             </>
@@ -82,12 +82,12 @@ export const StepsContainer = () => {
                 <h2 className="text-2xl font-semibold">Envío</h2>
               </div>
               <form className="flex flex-col" onSubmit={e => e.preventDefault()}>
-                <section className="flex py-5 gap-3">
-                  <div className="flex flex-col w-1/2">
+                <section className="flex flex-col md:flex-row py-5 gap-3">
+                  <div className="flex flex-col w-full md:w-1/2">
                     <label className="cursor-pointer pb-2 font-bold" htmlFor="state">Departamento</label>
                     <select className="border p-1.5 rounded-md cursor-pointer" id="state" />
                   </div>
-                  <div className="flex flex-col w-1/2">
+                  <div className="flex flex-col w-full md:w-1/2">
                     <label className="cursor-pointer pb-2 font-bold" htmlFor="city">Municipio o ciudad capital</label>
                     <select className="border p-1.5 rounded-md cursor-pointer" disabled id="city" />
                   </div>
@@ -98,16 +98,16 @@ export const StepsContainer = () => {
                     <input className="border p-1.5 rounded-md cursor-pointer" type="text" id="neighborhood" />
                   </div>
                 </section>
-                <section className="flex py-5 gap-3">
-                  <div className="flex flex-col w-1/3">
+                <section className="flex flex-col md:flex-row py-5 gap-3">
+                  <div className="flex flex-col w:full md:w-1/3">
                     <label className="cursor-pointer pb-2 font-bold" htmlFor="address-type">Tipo de calle</label>
                     <select className="border p-1.5 rounded-md" id="address-type" />
                   </div>
-                  <div className="flex flex-col w-1/3">
+                  <div className="flex flex-col w:full md:w-1/3">
                     <label className="cursor-pointer pb-2 font-bold" htmlFor="street">Calle</label>
                     <input className="border p-1.5 rounded-md" type="text" id="street" />
                   </div>
-                  <div className="flex flex-col w-1/3">
+                  <div className="flex flex-col w:full md:w-1/3">
                     <label className="cursor-pointer pb-2 font-bold" htmlFor="address-number">Número</label>
                     <input className="border p-1.5 rounded-md" type="text" id="address-number" />
                   </div>
@@ -125,7 +125,7 @@ export const StepsContainer = () => {
                   </div>
                 </section>
                 <section className="flex py-5 justify-end">
-                  <button onClick={handleNextStep} className="w-1/3 flex justify-center items-center bg-[color:var(--success)] rounded-md text-white py-2 font-bold">Continuar</button>
+                  <button onClick={handleNextStep} className="w-full lg:w-1/3 flex justify-center items-center bg-[color:var(--success)] rounded-md text-white py-2 font-bold">Continuar</button>
                 </section>
               </form>
             </>
