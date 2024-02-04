@@ -1,2 +1,5 @@
 export * from './Profile'
+export * from './Shipping'
+export * from './Payment'
 export * from './StepsContainer'
+export * from './NextStepButton'
