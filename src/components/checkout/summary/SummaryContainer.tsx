@@ -1,12 +1,13 @@
-
 import { Link, useLocation } from 'react-router-dom'
+import { useCartStore, useCheckoutStepsStore } from '../../../store'
 import { EmptySummary, Summary } from '../index'
-import { useCartStore } from '../../../store'
 
 export const SummaryContainer = () => {
 
-    const { items } = useCartStore()
     const { hash } = useLocation()
+    const { items } = useCartStore()
+    const { setStep } = useCheckoutStepsStore()
+
 
     return (
         <div className="bg-[color:var(--bg-color-tertiary)] flex flex-col w-full lg:w-1/3
@@ -15,7 +16,7 @@ export const SummaryContainer = () => {
                 <span>Resumen de compra</span>
                 {
                     hash !== '#cart' &&
-                    <Link to="#cart" className="text-[color:var(--success)] font-bold text-sm underline">Volver al carrito</Link>
+                    <Link to="#cart" onClick={()=> setStep(0)} className="text-[color:var(--success)] font-bold text-sm underline">Volver al carrito</Link>
                 }
             </div>
             <hr />

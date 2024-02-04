@@ -6,7 +6,7 @@ export const Summary = () => {
 
     const { items } = useCartStore()
     const { hash } = useLocation()
-    const { step } = useCheckoutStepsStore()
+    const { step, setStep } = useCheckoutStepsStore()
 
     return (
         <>
@@ -26,7 +26,7 @@ export const Summary = () => {
             {
                 hash === '#cart' &&
                 <>
-                    <Link to="#profile" className="text-center first-letter bg-[color:var(--success)] rounded-lg py-2 text-[color:var(--bg-color-secondary)] font-bold">Continuar compra</Link>
+                    <Link to="#profile" onClick={()=> setStep(1)} className="text-center first-letter bg-[color:var(--success)] rounded-lg py-2 text-[color:var(--bg-color-secondary)] font-bold">Continuar compra</Link>
                     <Link to="/" className="text-center underline font-bold text-[color:var(--success)] hidden lg:block">Buscar más productos</Link>
                 </>
             }
