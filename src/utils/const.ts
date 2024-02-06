@@ -78,6 +78,56 @@ export const translations: Translations = {
     color: 'Color'
 }
 
+/** Checkout Steps Forms */
+
+export const addressTypes = [
+    'Calle',
+    'Avenida',   
+    'Carrera',
+    'Diagonal'
+]
+
+export const profileFormData = {
+    email: '',
+    name: '',
+    lastname: '',
+    id: '',
+    phone: '',
+    terms: false
+}
+
+const validEmail =  /^\w+([.-_+]?\w+)*@\w+([.-]?\w+)*(\.\w{2,10})+$/
+
+export const profileFormValidations = {
+    email: [(value: string) => validEmail.test(value), 'Ingrese un correo válido'],
+    name: [(value: string) => value.length >= 2, 'El nombre es obligatorio'],
+    lastname: [(value: string) => value.length >= 2, 'El apellido es obligatorio'],
+    id: [(value: string) => value.length >= 6, 'La cédula debe de tener mínimo 6 números'],
+    phone: [(value: string) => value.length >= 8, 'El teléfono debe de tener mínimo 8 números'],
+    terms: [(value: boolean) => value, 'Debes aceptar los términos y condiciones']
+}
+
+export const shippingFormData = {
+    state: '',
+    city: '',
+    neighborhood: '',
+    addressType: '',
+    street: '',
+    addressNumber: '',
+    apartment: '',
+    reference: ''
+}
+
+export const shippingFormValidations = {
+    state: [(value: string) => value.length > 0, 'El departamento es obligatorio'],
+    city: [(value: string) => value.length > 0, 'La ciudad o municipio es obligatorio'],
+    neighborhood: [(value: string) => value.length > 0, 'El barrio es obligatorio'],
+    addressType: [(value: string) => value.length > 0, 'Tipo de dirección es obligatorio'],
+    street: [(value: string) => value.length > 0,  'Este campo es obligatorio'],
+    addressNumber: [(value: string) => value.length > 0, 'El número de dirección es obligatorio'],
+    reference: [(value: string) => value.length > 0, 'La referencia es obligatoria']
+}
+
 /** Temporal */
 export const products: ProductProps[] = [
     {
