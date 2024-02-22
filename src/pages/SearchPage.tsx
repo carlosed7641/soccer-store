@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useFiltersStore, useSearchProductStore } from '../store'
-import { Layout } from '../layout'
 import { SearchResult } from '../components'
 import { EmptySearch, Loading, NotFound } from '../components/index'
 import { useQuery } from '../hooks/useQuery'
@@ -30,27 +29,24 @@ export const SearchPage = () => {
   }, [search, setProducts, clearFilters])
 
   return (
-
-    <Layout>
-      <div className="max-w-7xl m-auto my-8 min-h-[100vh] px-4">
-        {
-          !search || pathname.slice(1) !== search ?
-            <NotFound />
+    <div className="max-w-7xl m-auto my-8 min-h-[100vh] px-4">
+      {
+        !search || pathname.slice(1) !== search ?
+          <NotFound />
+          :
+          loading ?
+            <Loading />
             :
-            loading ?
-              <Loading />
+            products.length > 0 ?
+              <>
+                <p className="text-2xl mb-4">Resultados de: {search.toLocaleLowerCase()}</p>
+
+                <SearchResult />
+              </>
               :
-              products.length > 0 ?
-                <>
-                  <p className="text-2xl mb-4">Resultados de: {search.toLocaleLowerCase()}</p>
+              <EmptySearch />
+      }
 
-                  <SearchResult />
-                </>
-                :
-                <EmptySearch />
-        }
-
-      </div>
-    </Layout>
+    </div>
   )
 }

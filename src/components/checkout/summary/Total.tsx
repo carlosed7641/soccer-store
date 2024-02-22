@@ -1,10 +1,10 @@
-import { useCartStore } from '../../../store'
+import { useTotalCart } from '../../../hooks'
 
 export const Total = () => {
+   
+  const { total} = useTotalCart()
 
-    const { items } = useCartStore()
-
-    return <span className="font-bold">${items.reduce((acc, item) => acc + (item.product.sellingPrice * item.quantity), 0).toLocaleString('ES-es')}</span>
-
+  return (
+    <span className="font-bold">${total.toLocaleString('DE-de')}</span>
+  )
 }
-

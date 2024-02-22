@@ -1,14 +1,11 @@
+import { Outlet } from 'react-router-dom'
 import { Footer, Header } from '../components'
 
-interface Props {
-    children: React.ReactNode
-}
-
-export const Layout = ({children}: Props) => {
+export const Layout = () => {
     return (
         <>
             <Header />
-            {children}
+            <Outlet />
             <Footer />
         </>
     )

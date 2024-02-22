@@ -7,7 +7,7 @@ import { PromiseItemProps } from '../types'
 export const promises: PromiseItemProps[] = [
     {
         title: 'Envío gratis',
-        subtitle: 'A todo el país',
+        subtitle: 'En algunos productos',
         icon: <LiaShippingFastSolid size={40} />
     },
     {

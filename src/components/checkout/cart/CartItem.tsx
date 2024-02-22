@@ -27,7 +27,7 @@ export const CartItem: FC<Cart> = ({ product, quantity }) => {
                         id={product.id} 
                         quantity={quantity} 
                     />
-                    <span className="font-bold order-1 md:order-2">${(product.sellingPrice * quantity).toLocaleString('ES-es')}</span>
+                    <span className="font-bold order-1 md:order-2">${(product.sellingPrice * quantity).toLocaleString('DE-de')}</span>
                     <DeleteButton id={product.id} />
                 </div>
             </div>

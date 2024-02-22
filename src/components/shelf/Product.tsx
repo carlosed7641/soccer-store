@@ -15,16 +15,16 @@ export const Product: FC<ProductProps> = ({ image, id, listPrice, name, brand, s
                     <span className="product-title block font-light">{name}</span>
                 </div>
                 <div className="flex flex-col gap-1">
-                    {sellingPrice !== listPrice && <p className="text-[var(--text-secondary)] line-through text-xs">${listPrice.toLocaleString('ES-es')}</p>}
+                    {sellingPrice !== listPrice && <p className="text-[var(--text-secondary)] line-through text-xs">${listPrice.toLocaleString('DE-de')}</p>}
                     <div className="flex gap-2">
                         {
                             sellingPrice !== listPrice ?
                                 <>
-                                    <p className="font-bold text-sm lg:text-lg">${sellingPrice.toLocaleString('ES-es')}</p>
+                                    <p className="font-bold text-sm lg:text-lg">${sellingPrice.toLocaleString('DE-de')}</p>
                                     <DiscountTag price={listPrice} priceWithDiscount={sellingPrice} />
                                 </>
                                 :
-                                <p className="font-bold text-sm lg:text-lg">${sellingPrice.toLocaleString('ES-es')}</p>
+                                <p className="font-bold text-sm lg:text-lg">${sellingPrice.toLocaleString('DE-de')}</p>
                         }
                     </div>
                 </div>

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useFiltersStore, useSearchProductStore } from '../store'
-import { Layout } from '../layout'
 import { SearchResult } from '../components'
 import { Loading, NotFound } from '../components/index'
 import { decodeParam, getProductsByCategory, getProductsBySubcategory } from '../helpers'
@@ -36,18 +35,16 @@ export const CategoryPage = () => {
 
 
   return (
-    <Layout>
-      <div className="max-w-7xl m-auto my-8 min-h-[100vh] px-4">
-        {
-          loading ?
-            <Loading />
+    <div className="max-w-7xl m-auto my-8 min-h-[100vh] px-4">
+      {
+        loading ?
+          <Loading />
+          :
+          products.length > 0 ?
+            <SearchResult />
             :
-            products.length > 0 ?
-              <SearchResult />
-              :
-              <NotFound />
-        }
-      </div>
-    </Layout>
+            <NotFound />
+      }
+    </div>
   )
 }

@@ -1,5 +1,5 @@
 import { Settings } from 'react-slick'
-import { Breakpoints, FooterItemsProps, ItemsProps, ProductProps, Translations } from '../types'
+import { Address, Breakpoints, FooterItemsProps, ItemsProps, ProductProps, Translations } from '../types'
 
 export const MAIN_SLIDER_SETTINGS: Settings = {
     infinite: true,
@@ -79,35 +79,34 @@ export const translations: Translations = {
 }
 
 /** Checkout Steps Forms */
-
-export const addressTypes = [
+export const ADRESS_TYPES = [
     'Calle',
     'Avenida',   
     'Carrera',
     'Diagonal'
 ]
 
-export const profileFormData = {
-    email: '',
-    name: '',
-    lastname: '',
-    id: '',
-    phone: '',
-    terms: false
-}
+// export const PROFILE_FORM_DATA: ClientProfileData = {
+//     email: '',
+//     name: '',
+//     lastName: '',
+//     document: '',
+//     phone: '',
+//     terms: false
+// }
 
-const validEmail =  /^\w+([.-_+]?\w+)*@\w+([.-]?\w+)*(\.\w{2,10})+$/
+const validEmail = /^\w+([.-_+]?\w+)*@\w+([.-]?\w+)*(\.\w{2,10})+$/
 
-export const profileFormValidations = {
+export const PROFILE_FORM_VALIDATIONS = {
     email: [(value: string) => validEmail.test(value), 'Ingrese un correo válido'],
     name: [(value: string) => value.length >= 2, 'El nombre es obligatorio'],
-    lastname: [(value: string) => value.length >= 2, 'El apellido es obligatorio'],
-    id: [(value: string) => value.length >= 6, 'La cédula debe de tener mínimo 6 números'],
+    lastName: [(value: string) => value.length >= 2, 'El apellido es obligatorio'],
+    document: [(value: string) => value.length >= 6, 'La cédula debe de tener mínimo 6 números'],
     phone: [(value: string) => value.length >= 8, 'El teléfono debe de tener mínimo 8 números'],
     terms: [(value: boolean) => value, 'Debes aceptar los términos y condiciones']
 }
 
-export const shippingFormData = {
+export const SHIPPING_FORM_DATA: Address = {
     state: '',
     city: '',
     neighborhood: '',
@@ -118,7 +117,7 @@ export const shippingFormData = {
     reference: ''
 }
 
-export const shippingFormValidations = {
+export const SHIPPING_FORM_VALIDATIONS = {
     state: [(value: string) => value.length > 0, 'El departamento es obligatorio'],
     city: [(value: string) => value.length > 0, 'La ciudad o municipio es obligatorio'],
     neighborhood: [(value: string) => value.length > 0, 'El barrio es obligatorio'],

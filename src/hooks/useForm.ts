@@ -1,12 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
+import { FormDataValues, FormValidations } from '../types'
 
-// type FormState<T> = { [K in keyof T]: string }
-
-// type ValidationFunction<T> = (value: T[keyof T]) => boolean
-
-// type FormValidations<T> = { [K in keyof T]: [ValidationFunction<T>, string] }
-
-export const useForm = (initialForm = {}, formValidations = {}) => {
+export const useForm = (initialForm: FormDataValues, formValidations: FormValidations) => {
   
     const [formState, setFormState] = useState(initialForm)
     const [formValidator, setFormValidator] = useState({})
@@ -36,17 +31,19 @@ export const useForm = (initialForm = {}, formValidations = {}) => {
 
     }
 
-
     const createValidators = () =>  {
 
-        const formCheckedValues = {}
+        interface Aaa {
+            [key: string]: string | null
+        }
+
+        const formCheckedValues = {} as Aaa
 
         for (const formField of Object.keys(formValidations)) {
 
-            //@ts-expect-error test
-            const [fn, errorMessage] = formValidations[formField]
-            //@ts-expect-error test
-            formCheckedValues[`${formField}Valid`] = fn( formState[formField]) ? null : errorMessage
+            const [fn, errorMessage] = formValidations[formField as keyof typeof formValidations]
+            
+            formCheckedValues[`${formField}Valid`] = fn( formState[formField] ) ? null : errorMessage
 
         }
 
@@ -57,6 +54,7 @@ export const useForm = (initialForm = {}, formValidations = {}) => {
         formState,
         onInputChange,
         formValidator,
-        isFormValid
+        isFormValid,
+        setFormState
     }
 }
