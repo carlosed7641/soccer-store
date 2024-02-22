@@ -1,4 +1,5 @@
 export * from './EmptySummary'
 export * from './Summary'
 export * from './SummaryContainer'
+export * from './TotalProducts'
 export * from './Total'

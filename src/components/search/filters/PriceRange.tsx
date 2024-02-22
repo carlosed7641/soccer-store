@@ -43,7 +43,7 @@ export const PriceRange = () => {
             <div className="flex justify-center">
                 {value.map((v, index) => (
                     <p key={index}>
-                        <span>${v.toLocaleString("ES-es")}</span>
+                        <span>${v.toLocaleString("DE-de")}</span>
                         {index === 0 && <span className="mx-1">-</span>}
                     </p>
                 ))}

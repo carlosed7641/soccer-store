@@ -1,0 +1,1 @@
+export const generateID = () => Math.floor(Math.random() * Math.floor(Math.random() * Date.now())).toString().slice(0, 10)

@@ -1,34 +1,36 @@
 import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { useCheckoutStepsStore } from '../../../store'
+import { useCheckoutStepsStore, useOrderFormStore } from '../../../store'
 import { Profile, Shipping, Payment } from './index'
+import { validHash } from '../../../utils'
 
 export const StepsContainer = () => {
 
-  const navigate = useNavigate()
+  const { setStep } = useCheckoutStepsStore()
   const { hash } = useLocation()
-  const { step } = useCheckoutStepsStore()
-
-  //TODO: https://www.datos.gov.co/resource/xdk5-pm3f.json
+  const navigate = useNavigate()
+  const { completeSteps } = useOrderFormStore().orderForm
 
   useEffect(() => {
 
-    switch (step) {
-      case 1:
-        if (hash === '#profile') return
-        navigate('#profile')
+    if (!validHash.includes(hash)) setStep(0)
+
+    switch (hash) {
+      
+      case '#profile':
+        setStep(1)
         break
-      case 2:
-        if (hash === '#shipping') return
-        navigate('#shipping')
+      case '#shipping':
+        if (completeSteps < 1) navigate(-1) 
+        setStep(2)
         break
-      case 3:
-        if (hash === '#payment') return
-        navigate('#payment')
+      case '#payment':
+        if (completeSteps < 2) navigate(-1)
+        setStep(3)
         break
     }
 
-  }, [step, hash, navigate])
+  }, [hash]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="h-full flex flex-col gap-5 w-full">

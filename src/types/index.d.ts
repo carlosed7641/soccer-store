@@ -69,17 +69,17 @@ interface ProductProps {
 }
 
 interface DiscountTagProps {
-   price: number
-   priceWithDiscount: number
-   fontSize?: string
+    price: number
+    priceWithDiscount: number
+    fontSize?: string
 }
 
-interface ItemsProps  {
+interface ItemsProps {
     id: number
     name: string
     link: string
 }
-interface FooterItems  {
+interface FooterItems {
     name: string
     link: string
 }
@@ -111,7 +111,7 @@ interface FiltersState {
     setActiveFilter: (activeFilter: string) => void
     setShowFilters: (showFilters: boolean) => void
     clearFilters: () => void
-    setFilters: (value: string , title: string) => void
+    setFilters: (value: string, title: string) => void
 }
 
 interface Filters {
@@ -124,4 +124,89 @@ interface FilterValuesProps {
 
 interface Translations {
     [key: string]: string
+}
+
+interface Department {
+    departamento: string
+}
+
+interface City {
+    municipio: string
+}
+
+interface ClientProfileData {
+    email: string
+    name: string
+    lastName: string
+    document: string
+    phone: string
+    terms: boolean
+}
+
+interface ClientProfileValidData {
+    emailValid: string
+    nameValid: string
+    lastNameValid: string
+    documentValid: string
+    phoneValid: string
+    termsValid: string
+}
+
+
+interface Address {
+    addressType: string
+    street: string
+    addressNumber: string
+    apartment?: string
+    reference: string
+    neighborhood: string
+    city: string
+    state: string
+}
+
+interface AddressValid {
+    addressTypeValid: string
+    streetValid: string
+    addressNumberValid: string
+    apartmentValid?: string
+    referenceValid: string
+    neighborhoodValid: string
+    cityValid: string
+    stateValid: string
+}
+
+interface LogisticsInfo {
+    selectedDeliveryChannel: string
+    shippingEstimate: number
+    price: number
+}
+
+
+interface ShippingData {
+    address: Address
+    logisticsInfo: LogisticsInfo
+}
+
+interface PaymentData {
+    paymentSystem: string
+    installments: number
+}
+
+interface OrderForm {
+    orderFormId: string,
+    clientProfileData: ClientProfileData,
+    shippingData: ShippingData
+    paymentData: PaymentData,
+    items: Cart[]
+    loggedIn: boolean
+    total: number
+    completeSteps: number
+}
+
+interface FormValidations {
+    [key: string]: [(value: string | boolean)=> boolean, string]
+}
+
+interface FormDataValues {
+    [key: string]: string | boolean
 }

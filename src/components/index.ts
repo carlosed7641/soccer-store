@@ -10,4 +10,6 @@ export * from './MainSlider'
 export * from './PromisesList'
 export * from './PromoBanner'
 export * from './ScrollTop'
+export * from './CartLocalStorage'
+export * from './OrderFormLocalStorage'
 

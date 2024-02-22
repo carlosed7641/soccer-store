@@ -6,6 +6,7 @@ interface CartState {
     addToCart: (item: Cart) => void
     updateQuantity: (id: number, quantity: number) => void
     removeFromCart: (id: number) => void
+    loadCart: (items: Cart[]) => void
 }
 
 export const useCartStore = create<CartState>(set => ({
@@ -27,5 +28,8 @@ export const useCartStore = create<CartState>(set => ({
             }
         }),
     updateQuantity: (id, quantity) => set(state => ({ items: state.items.map(e => (e.product.id === id ? { ...e, quantity } : e)) })),
-    removeFromCart: id => set(state => ({ items: state.items.filter(e => e.product.id !== id) }))
+    removeFromCart: id => set(state => ({ items: state.items.filter(e => e.product.id !== id) })),
+    loadCart: (items: Cart[]) => {
+        set(() => ({ items }))
+    }
 }))
