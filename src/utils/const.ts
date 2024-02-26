@@ -64,7 +64,7 @@ export const SORT_OPTIONS = [
     {
         id: 'lowest-price',
         value: 'Precio más bajo'
-    }  
+    }
 ]
 
 export const validHash = ['#cart', '#profile', '#shipping', '#payment']
@@ -81,7 +81,7 @@ export const translations: Translations = {
 /** Checkout Steps Forms */
 export const ADRESS_TYPES = [
     'Calle',
-    'Avenida',   
+    'Avenida',
     'Carrera',
     'Diagonal'
 ]
@@ -122,9 +122,46 @@ export const SHIPPING_FORM_VALIDATIONS = {
     city: [(value: string) => value.length > 0, 'La ciudad o municipio es obligatorio'],
     neighborhood: [(value: string) => value.length > 0, 'El barrio es obligatorio'],
     addressType: [(value: string) => value.length > 0, 'Tipo de dirección es obligatorio'],
-    street: [(value: string) => value.length > 0,  'Este campo es obligatorio'],
+    street: [(value: string) => value.length > 0, 'Este campo es obligatorio'],
     addressNumber: [(value: string) => value.length > 0, 'El número de dirección es obligatorio'],
     reference: [(value: string) => value.length > 0, 'La referencia es obligatoria']
+}
+
+export const INITIAL_ORDER_FORM = {
+    orderFormId: '',
+    clientProfileData: {
+        email: '',
+        name: '',
+        lastName: '',
+        document: '',
+        phone: '',
+        terms: false
+    },
+    shippingData: {
+        address: {
+            addressType: '',
+            street: '',
+            addressNumber: '',
+            apartment: '',
+            reference: '',
+            neighborhood: '',
+            city: '',
+            state: ''
+        },
+        logisticsInfo: {
+            selectedDeliveryChannel: '',
+            shippingEstimate: 0,
+            price: 0
+        }
+    },
+    paymentData: {
+        paymentSystem: '',
+        installments: 1
+    },
+    items: [],
+    loggedIn: false,
+    total: 0,
+    completeSteps: 0
 }
 
 /** Temporal */
@@ -311,7 +348,7 @@ export const footerItems: FooterItemsProps[] = [
             {
                 name: 'Twitter',
                 link: '/'
-            }   
+            }
         ]
     }
 ]
@@ -363,27 +400,3 @@ export const teams: ItemsProps[] = [
         link: 'https://media.api-sports.io/football/teams/194.png'
     }
 ]
-
-
-   // const { pathname, search } = useLocation()
-    // const path = pathname + search.split('&')[0]
-    // const navigate = useNavigate()
-
-
-    // useEffect(() => {
-
-    //     const query = Object.keys(filters).map(key => {
-
-    //         const values = filters[key].map(value => encodeURIComponent((value.toLocaleLowerCase().replace(/\s+/g, '-')))).join('/')
-    //         return values ? `${key}=${values}` : ''
-
-    //     }).join('&')
-
-
-    //     if (!query) return navigate(path)
-
-    //     const url = `${path}${`&${query}`}`
-
-    //     navigate(url)
-
-    // }, [path, filters, navigate])

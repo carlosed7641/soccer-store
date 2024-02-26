@@ -2,17 +2,15 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useCartStore, useCheckoutStepsStore, useOrderFormStore } from '../../../store'
 import { ShippingValue } from '../index'
 import { Total, TotalProducts } from './index'
-import { useEffect } from 'react'
-import { validHash } from '../../../utils'
+import { INITIAL_ORDER_FORM } from '../../../utils'
 
 export const Summary = () => {
 
     const { items } = useCartStore()
     const { hash } = useLocation()
     const { step, setStep } = useCheckoutStepsStore()
-    const { orderForm } = useOrderFormStore()
+    const { orderForm, updateOrderForm } = useOrderFormStore()
     const navigate = useNavigate()
-
 
     const goToStep = () => {
 
@@ -24,11 +22,21 @@ export const Summary = () => {
 
     }
 
-    useEffect(() => {
-        if (hash === '#cart') setStep(0)
-        if (!validHash.includes(hash)) navigate(-1)
+    const goToOrderPlaced = () => {
 
-    }, [hash, setStep]) // eslint-disable-line react-hooks/exhaustive-deps
+        const { orderFormId } = orderForm
+
+        if (!orderFormId) throw new Error('orderFormId is required')
+
+        localStorage.setItem('order', JSON.stringify(orderForm))
+        localStorage.removeItem('cart')
+        localStorage.removeItem('orderForm')
+
+        updateOrderForm(INITIAL_ORDER_FORM)
+
+        navigate(`/checkout/orderPlaced/${orderFormId}`)
+
+    }
 
     return (
         <>
@@ -57,7 +65,7 @@ export const Summary = () => {
             {
                 orderForm.completeSteps === 3 && step === 3 &&
                 <>
-                    <Link to="/order-placed" className="text-center first-letter bg-[color:var(--success)] rounded-lg py-2 text-[color:var(--bg-color-secondary)] font-bold">Finalizar compra</Link>
+                    <button onClick={goToOrderPlaced} className="text-center first-letter bg-[color:var(--success)] rounded-lg py-2 text-[color:var(--bg-color-secondary)] font-bold">Finalizar compra</button>
                 </>
             }
         </>

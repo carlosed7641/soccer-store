@@ -13,10 +13,9 @@ export const ProductPage = () => {
   const [quantity, setQuantity] = useState(1)
 
   const { id } = useParams()
-  if (!id) return <Navigate to="/" />
 
-  const product = getProductById(id)
-  if (!product) return <Navigate to="/" />
+  const product = getProductById(id!)
+  if (!product) return <Navigate to="/404" />
 
   return (
     <div className="max-w-7xl m-auto my-8 min-h-[100vh]">
