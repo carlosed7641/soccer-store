@@ -1,12 +1,22 @@
-import { Link, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useCartStore, useCheckoutStepsStore } from '../../../store'
 import { EmptySummary, Summary } from '../index'
+import { validHash } from '../../../utils'
 
 export const SummaryContainer = () => {
 
     const { hash } = useLocation()
     const { items } = useCartStore()
     const { setStep } = useCheckoutStepsStore()
+    const navigate = useNavigate()
+
+    useEffect(() => {
+
+        if (hash === '#cart') setStep(0)
+        if (!validHash.includes(hash)) navigate(-1)
+
+    }, [hash, setStep]) // eslint-disable-line react-hooks/exhaustive-deps
 
 
     return (

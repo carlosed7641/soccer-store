@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Navigate, useParams } from 'react-router-dom'
 import { useFiltersStore, useSearchProductStore } from '../store'
 import { SearchResult } from '../components'
-import { Loading, NotFound } from '../components/index'
+import { Loading } from '../components/index'
 import { decodeParam, getProductsByCategory, getProductsBySubcategory } from '../helpers'
 
 export const CategoryPage = () => {
@@ -43,7 +43,7 @@ export const CategoryPage = () => {
           products.length > 0 ?
             <SearchResult />
             :
-            <NotFound />
+            <Navigate to="/404" />
       }
     </div>
   )

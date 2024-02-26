@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import { useFiltersStore, useSearchProductStore } from '../store'
 import { SearchResult } from '../components'
-import { EmptySearch, Loading, NotFound } from '../components/index'
+import { EmptySearch, Loading } from '../components/index'
 import { useQuery } from '../hooks/useQuery'
 import { getProductByName } from '../helpers'
 
@@ -32,7 +32,7 @@ export const SearchPage = () => {
     <div className="max-w-7xl m-auto my-8 min-h-[100vh] px-4">
       {
         !search || pathname.slice(1) !== search ?
-          <NotFound />
+          <Navigate to="/404" />
           :
           loading ?
             <Loading />

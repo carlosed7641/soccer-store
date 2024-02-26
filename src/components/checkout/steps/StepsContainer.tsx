@@ -13,19 +13,20 @@ export const StepsContainer = () => {
 
   useEffect(() => {
 
-    if (!validHash.includes(hash)) setStep(0)
+    if (!validHash.includes(hash)) return setStep(0)
 
     switch (hash) {
       
+      //TODO: Validate when no items in cart
       case '#profile':
         setStep(1)
         break
       case '#shipping':
-        if (completeSteps < 1) navigate(-1) 
+        if (completeSteps < 1) return navigate(-1) 
         setStep(2)
         break
       case '#payment':
-        if (completeSteps < 2) navigate(-1)
+        if (completeSteps < 2) return navigate(-1)
         setStep(3)
         break
     }
