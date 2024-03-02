@@ -2,14 +2,15 @@ import { Link } from 'react-router-dom'
 import { PiUserCircleLight } from 'react-icons/pi'
 import { HiOutlineHome } from 'react-icons/hi2'
 import { MdOutlineLocalOffer } from 'react-icons/md'
-import { getMainSubCategories } from '../../../api/mainSubcategories'
-import { Category } from '../../../types'
+import { getMainSubCategories } from '../../../../api/mainSubcategories'
+import { useFetchData } from '../../../../hooks/useFetchData'
 import { MenuList } from './MenuList'
-import { useFetchData } from '../../../hooks/useFetchData'
 
 export const NavMobileMenu = () => {
 
     const { data: mainSubcategories, loading } = useFetchData({fetchDataFunction: getMainSubCategories})
+    //TODO: Implementar el usuario logueado
+    const user = 'usuario'
 
     return (
         <>
@@ -17,7 +18,7 @@ export const NavMobileMenu = () => {
                 <div className="flex gap-3">
                     <PiUserCircleLight size={56} />
                     <div className="flex flex-col gap-1">
-                        <p className="font-bold mb-1.5">Bienvenido</p>
+                        <p className="font-bold mb-1.5">Bienvenido, {user} </p>
                         <p className="font-light text-xs w-4/5">Ingresa a tu cuenta para ver tus compras, favoritos, etc.</p>
                     </div>
                 </div>
@@ -34,7 +35,7 @@ export const NavMobileMenu = () => {
                     </Link>
                 </li>
                 <li className="leading-5 p-3">
-                    <Link to="/ofertas" className="flex gap-2 items-center">
+                    <Link to="/offers" className="flex gap-2 items-center">
                         <MdOutlineLocalOffer size={18} />
                         <span className="text-sm">Ofertas</span>
                     </Link>
@@ -42,10 +43,13 @@ export const NavMobileMenu = () => {
             </ul>
             <ul className="px-4 py-2">
                 {loading ? 'Cargando...' :
-                    mainSubcategories?.map((props: Category) => (
-                        <MenuList name={props.name}
+                    mainSubcategories?.map(({ name, category, id }) => (
+                        <MenuList 
+                            name={name}
+                            category={category}
                             classes={{ listItem: 'leading-5 p-3', link: '', linkText: 'text-sm' }}
-                            key={props.id} />
+                            key={id} 
+                        />
                     ))
                 }
             </ul>

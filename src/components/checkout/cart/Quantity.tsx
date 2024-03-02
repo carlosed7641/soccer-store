@@ -10,8 +10,8 @@ interface Props {
 
 export const Quantity = ({ id, quantity }: Props) => {
 
-    const { updateQuantity } = useCartStore()
     const [value, setValue] = useState(quantity)
+    const { updateQuantity } = useCartStore()
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (Number(e.target.value) > 0) setValue(Number(e.target.value))
@@ -23,7 +23,6 @@ export const Quantity = ({ id, quantity }: Props) => {
     }
 
     return (
-
         <div className="order-2 md:order-1">
             {
                 quantity >= 10 ?
@@ -41,7 +40,5 @@ export const Quantity = ({ id, quantity }: Props) => {
                     </select>
             }
         </div>
-
-
     )
 }

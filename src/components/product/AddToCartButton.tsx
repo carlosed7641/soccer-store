@@ -1,14 +1,13 @@
 import toast from 'react-hot-toast'
-import { useCartStore } from '../../store/cartStore'
-import { ProductProps } from '../../types'
+import { useCartStore, useProductStore } from '../../store'
 
 interface PropsAddToCartButton {
-    product: ProductProps
     quantity: number
 }
 
-export const AddToCartButton = ({ product, quantity }: PropsAddToCartButton) => {
+export const AddToCartButton = ({ quantity }: PropsAddToCartButton) => {
 
+    const { product } = useProductStore()
     const { addToCart } = useCartStore()
 
     const handleAddToCart = () => {
@@ -22,8 +21,10 @@ export const AddToCartButton = ({ product, quantity }: PropsAddToCartButton) => 
     }
 
     return (
-        <button className="bg-[color:var(--success)] py-2 rounded-full text-[color:var(--bg-color-secondary)] font-bold w-3/4"
-            onClick={handleAddToCart}>
+        <button
+            className="bg-[color:var(--success)] py-2 rounded-full text-[color:var(--bg-color-secondary)] font-bold w-3/4"
+            onClick={handleAddToCart}
+        >
             Agregar al carrito
         </button>
     )

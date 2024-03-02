@@ -1,6 +1,6 @@
 import { FC } from 'react'
-import { DiscountTagProps } from '../types'
-import { getDiscountPercentage } from '../helpers'
+import { DiscountTagProps } from '../../types'
+import { getDiscountPercentage } from '../../helpers'
 
 export const DiscountTag: FC<DiscountTagProps> = ({ price, priceWithDiscount, fontSize }) => {
 

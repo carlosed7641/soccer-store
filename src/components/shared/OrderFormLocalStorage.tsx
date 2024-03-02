@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useOrderFormStore } from '../store'
+import { useOrderFormStore } from '../../store'
 
 export const OrderFormLocalStorage = () => {
 

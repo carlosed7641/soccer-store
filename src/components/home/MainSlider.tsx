@@ -1,8 +1,8 @@
 import Slider from 'react-slick'
 import { Link } from 'react-router-dom'
-import { useFetchData, useResize } from '../hooks'
-import { getBanners } from '../api'
-import { MAIN_SLIDER_SETTINGS, BREAKPOINTS } from '../utils'
+import { getBanners } from '../../api'
+import { useFetchData, useResize } from '../../hooks'
+import { MAIN_SLIDER_SETTINGS, BREAKPOINTS } from '../../utils'
 
 export const MainSlider = () => {
 

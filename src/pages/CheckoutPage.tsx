@@ -1,14 +1,14 @@
-import { useCartStore, useCheckoutStepsStore, useOrderFormStore } from '../store'
-import { CartContainer, StepsContainer, SummaryContainer } from '../components'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useEffect } from 'react'
+import { useCartStore, useCheckoutStepsStore, useOrderFormStore } from '../store'
+import { CartContainer, StepsContainer, SummaryContainer } from '../components'
 import { generateID } from '../helpers'
 
 export const CheckoutPage = () => {
 
-  const { items } = useCartStore()
-  const { hash } = useLocation()
   const navigate = useNavigate()
+  const { hash } = useLocation()
+  const { items } = useCartStore()
   const { orderForm, updateOrderForm } = useOrderFormStore()
   const { step } = useCheckoutStepsStore()
 

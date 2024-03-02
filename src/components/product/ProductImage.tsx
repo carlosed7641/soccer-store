@@ -1,7 +1,12 @@
-export const ProductImage = ({src, alt}: {src: string, alt: string}) => {
+import { useProductStore } from '../../store'
+
+export const ProductImage = () => {
+
+  const { product } = useProductStore()
+
   return (
     <div className="w-full lg:w-1/2">
-        <img src={src} alt={alt} />
+        <img src={product.image} alt={product.name} />
     </div>
   )
 }
