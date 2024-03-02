@@ -1,15 +1,20 @@
 // import { useParams } from 'react-router-dom'
 
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { formatDays } from '../helpers'
 import { OrderForm } from '../types'
 
 export const OrderPlacedPage = () => {
-
+ 
   // const { orderFormId } = useParams()
+  
   //Temporalmente se usará el localStorage para simular la consulta a la API y obtener la información de la orden
   const { orderFormId, clientProfileData, paymentData, shippingData, items, total } = JSON.parse(localStorage.getItem('order') || '{}') as OrderForm
+
+  if (!orderFormId) return <Navigate to="404" replace />
+
   const { days } = formatDays(shippingData.logisticsInfo.shippingEstimate)
+
 
   //TODO: consulta a la API para obtener la información de la orden
   // const getOrder = await fetch(`https://api.com/orders/${orderFormId}`)

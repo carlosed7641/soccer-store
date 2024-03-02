@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { CartButton, HamburgerMenu, NavMobileMenu, Searcher, Logo, Menu, MenuGeneralOptions } from './header/index'
-import { BackToTopButton } from './BackToTopButton'
+import { BackToTopButton } from '../index'
 
 export const Header = () => {
+
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (

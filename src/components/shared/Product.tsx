@@ -1,6 +1,6 @@
 import { FC } from 'react'
 import { Link } from 'react-router-dom'
-import { DiscountTag } from '../DiscountTag'
+import { DiscountTag } from './index'
 import { ProductProps } from '../../types'
 import { createLink } from '../../helpers'
 

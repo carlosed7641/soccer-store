@@ -1,5 +1,5 @@
 import { useCartStore } from '../../../store'
-import { CartItem, EmptyCart } from './'
+import { CartItem, EmptyCart } from './index'
 
 export const CartContainer = () => {
 

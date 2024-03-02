@@ -3,6 +3,7 @@ import React from 'react'
 interface Category {
     id: number
     name: string
+    category: string
 }
 
 interface CategoriesResponse {
@@ -26,8 +27,9 @@ interface BannersResponse {
     banners: Banner[]
 }
 
-interface ListProps {
+interface MenuListProps {
     name: string
+    category: string
     classes: {
         listItem: string
         link: string
@@ -37,6 +39,11 @@ interface ListProps {
 
 interface UseFetchDataProps<T> {
     fetchDataFunction: () => Promise<T>
+}
+
+interface PropsHamburguerMenu {
+    isMenuOpen: boolean
+    setIsMenuOpen: (value: boolean) => void
 }
 
 interface SliderSettings {

@@ -6,9 +6,9 @@ import { validHash } from '../../../utils'
 
 export const StepsContainer = () => {
 
-  const { setStep } = useCheckoutStepsStore()
-  const { hash } = useLocation()
   const navigate = useNavigate()
+  const { hash } = useLocation()
+  const { setStep } = useCheckoutStepsStore()
   const { completeSteps } = useOrderFormStore().orderForm
 
   useEffect(() => {

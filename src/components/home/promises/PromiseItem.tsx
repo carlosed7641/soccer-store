@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import { PromiseItemProps } from '../types'
+import { PromiseItemProps } from '../../../types'
 
 export const PromiseItem: FC<PromiseItemProps> = ({ title, subtitle, icon, idx }) => {
     return (

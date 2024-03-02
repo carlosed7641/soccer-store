@@ -2,23 +2,28 @@
     "mainSubcategories": [
         {
             "id": 1,
-            "name": "Premier League"
+            "name": "Premier League",
+            "category": "Camisetas"
         },
         {
             "id": 2,
-            "name": "La Liga"
+            "name": "La Liga",
+            "category": "Camisetas"
         },
         {
             "id": 3,
-            "name": "Bundesliga"
+            "name": "Bundesliga",
+            "category": "Camisetas"
         },
         {
             "id": 4,
-            "name": "Ligue 1"
+            "name": "Ligue 1",
+            "category": "Camisetas"
         },
         {
             "id": 6,
-            "name": "Otras ligas"
+            "name": "Otras ligas",
+            "category": "Camisetas"
         }
     ]
 }

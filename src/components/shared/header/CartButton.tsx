@@ -1,9 +1,8 @@
-import { PiShoppingCartLight } from 'react-icons/pi'
 import { Link } from 'react-router-dom'
+import { PiShoppingCartLight } from 'react-icons/pi'
 import { useCartStore, useCheckoutStepsStore } from '../../../store'
 import { useResize } from '../../../hooks'
 import { BREAKPOINTS } from '../../../utils'
-import {  } from '../../../store'
 
 export const CartButton = () => {
 

@@ -10,7 +10,7 @@ export const Searcher = () => {
     const { width } = useResize()
     const query = useQuery()
     const search = query.get('q')
-    
+
     const [inputValue, setInputValue] = useState(search || '')
     const navigate = useNavigate()
 
@@ -22,22 +22,26 @@ export const Searcher = () => {
         navigate(`/${inputValue}?q=${inputValue}`)
     }
 
-    useEffect(() => {
-        setInputValue(search || '')
-    }, [search])
+    useEffect(() => setInputValue(search || ''), [search])
 
     return (
         <form className="w-full" onSubmit={handleSubmit}>
             <label className="bg-[color:var(--bg-color-secondary)] p-2 text-xs rounded-3xl shadow-sm w-full flex items-center lg:text-lg lg:px-5">
-                <input className="w-full focus-visible:outline-none" value={inputValue} placeholder="¿Qué estás buscando?" onChange={(e) => setInputValue(e.target.value)} />
+                <input
+                    className="w-full focus-visible:outline-none"
+                    value={inputValue}
+                    placeholder="¿Qué estás buscando?"
+                    onChange={(e) => setInputValue(e.target.value)}
+                />
                 <div className="cursor-pointer">
-                    {inputValue.trim().length > 0 
-                     ? <span onClick={()=> setInputValue('')}><IoCloseOutline size={sizes} /></span>
-                     : <BiSearch size={sizes} />
+                    {
+                        inputValue.trim().length > 0
+                            ? <IoCloseOutline onClick={() => setInputValue('')} size={sizes} />
+                            : <BiSearch size={sizes} />
                     }
                 </div>
             </label>
-            
+
         </form>
     )
 }

@@ -1,10 +1,9 @@
-
 interface PropsProductQuantity {
     quantity: number
     setQuantity: React.Dispatch<React.SetStateAction<number>>
 }
 
-export const ProductQuantity = ({quantity, setQuantity}: PropsProductQuantity) => {
+export const ProductQuantity = ({ quantity, setQuantity }: PropsProductQuantity) => {
 
     const handleDecrement = () => {
         if (quantity === 1) return

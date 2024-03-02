@@ -1,5 +1,5 @@
-import { PromiseItem } from './PromiseItem'
-import { promises } from '../utils'
+import { PromiseItem } from './promises/PromiseItem'
+import { promises } from '../../utils'
 
 export const PromisesList = () => {
   return (

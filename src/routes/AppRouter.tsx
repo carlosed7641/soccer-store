@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
-import { CheckoutPage, CategoryPage, HomePage, ProductPage, SearchPage, OrderPlacedPage, NotFoundPage } from '../pages'
 import { Layout } from '../layout'
+import { CheckoutPage, CategoryPage, HomePage, ProductPage, SearchPage, OrderPlacedPage, NotFoundPage } from '../pages'
 
 export const AppRouter = () => {
   return (
@@ -10,7 +10,7 @@ export const AppRouter = () => {
         element={<Layout />}
       >
         <Route index element={<HomePage />} />
-        <Route path="/404" element={<NotFoundPage />} />
+        <Route path="404" element={<NotFoundPage />} />
         <Route path="checkout" element={<CheckoutPage />} />
         <Route path="checkout/orderPlaced/:orderFormId" element={<OrderPlacedPage />} />
         <Route path="c/:category" element={<CategoryPage />} />

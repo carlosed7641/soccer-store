@@ -6,10 +6,10 @@ import { validHash } from '../../../utils'
 
 export const SummaryContainer = () => {
 
+    const navigate = useNavigate()
     const { hash } = useLocation()
     const { items } = useCartStore()
     const { setStep } = useCheckoutStepsStore()
-    const navigate = useNavigate()
 
     useEffect(() => {
 
