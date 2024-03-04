@@ -3,7 +3,6 @@ import { LiaShippingFastSolid } from 'react-icons/lia'
 import { TfiHeadphoneAlt } from 'react-icons/tfi'
 import { PromiseItemProps } from '../types'
 
-
 export const promises: PromiseItemProps[] = [
     {
         title: 'Envío gratis',

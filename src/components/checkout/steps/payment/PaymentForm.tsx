@@ -63,7 +63,8 @@ export const PaymentForm = () => {
                         }
                     </li>
                     <li>
-                        <div className="p-3 w-full bg-[color:var(--payments-color)] rounded-lg cursor-pointer hover:bg-[color:var(--primary-color)] flex items-center gap-2" onClick={() => setPaymentMethodActive("Efectivo")}>
+                        <div className="p-3 w-full bg-[color:var(--payments-color)] rounded-lg cursor-pointer hover:bg-[color:var(--primary-color)] flex items-center gap-2" 
+                            onClick={() => setPaymentMethodActive("Efectivo")}>
                             <p className={`${paymentMethodActive === 'Efectivo'? selectedMethodClass : notSelectedMethodClass}`}></p>
                             <span className="font-bold">Efectivo</span>
                         </div>

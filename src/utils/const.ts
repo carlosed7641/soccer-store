@@ -86,15 +86,6 @@ export const ADRESS_TYPES = [
     'Diagonal'
 ]
 
-// export const PROFILE_FORM_DATA: ClientProfileData = {
-//     email: '',
-//     name: '',
-//     lastName: '',
-//     document: '',
-//     phone: '',
-//     terms: false
-// }
-
 const validEmail = /^\w+([.-_+]?\w+)*@\w+([.-]?\w+)*(\.\w{2,10})+$/
 
 export const PROFILE_FORM_VALIDATIONS = {

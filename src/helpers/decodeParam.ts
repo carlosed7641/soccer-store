@@ -1,4 +1,4 @@
-export const decodeParam= (value: string) => {
+export const decodeParam = (value: string) => {
 
     const words = value.split('-')
 
