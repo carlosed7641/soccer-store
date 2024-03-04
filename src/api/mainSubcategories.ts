@@ -5,7 +5,7 @@ export const getMainSubCategories = async (): Promise<Category[]> => {
 
     try {
         const { data } = await axios.get<CategoriesResponse>('/categories.json')
-        return data.mainSubcategories
+        return data.mainSubcategories 
 
     } catch (error) {
         return []

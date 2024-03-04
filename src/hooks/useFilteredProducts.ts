@@ -5,6 +5,7 @@ import { ProductProps } from '../types'
 import { useSearchProductStore } from '../store/searchStore'
 
 export const useFilteredProducts = (products: ProductProps[], sort: string) => {
+    
     const { filters } = useFiltersStore()
     const { setFilteredProducts } = useSearchProductStore()
 

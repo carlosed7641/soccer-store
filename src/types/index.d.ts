@@ -46,16 +46,6 @@ interface PropsHamburguerMenu {
     setIsMenuOpen: (value: boolean) => void
 }
 
-interface SliderSettings {
-    infinite: boolean
-    dots: boolean
-    slidesToShow: number
-    slidesToScroll: number
-    lazyLoad: boolean
-    autoplay: boolean
-    autoplaySpeed: number
-}
-
 interface PromiseItemProps {
     title: string
     subtitle: string
@@ -109,7 +99,6 @@ interface Cart {
 interface PropsCartSummary {
     items: Cart[]
 }
-
 
 interface FiltersState {
     filters: Filters

@@ -1,15 +1,15 @@
 import { products } from '../utils'
 import { Filters, ProductProps } from '../types'
 
-export const getProductById = (id: string) => products.find(product => product.id === Number(id))
+const getProductById = (id: string) => products.find(product => product.id === Number(id))
 
-export const getProductByName = (name: string) => products.filter(product => product.name.toLowerCase().includes(name.toLowerCase()))
+const getProductByName = (name: string) => products.filter(product => product.name.toLowerCase().includes(name.toLowerCase()))
 
-export const getProductsByCategory = (category: string) =>  products.filter(product => product.category.toLowerCase() === category.toLowerCase())
+const getProductsByCategory = (category: string) =>  products.filter(product => product.category.toLowerCase() === category.toLowerCase())
 
-export const getProductsBySubcategory = (subcategory: string) => products.filter(product => product.subcategory.toLowerCase() === subcategory.toLowerCase())
+const getProductsBySubcategory = (subcategory: string) => products.filter(product => product.subcategory.toLowerCase() === subcategory.toLowerCase())
 
-export const getFilteredProducts = (products: ProductProps[], filters: Filters) => {
+const getFilteredProducts = (products: ProductProps[], filters: Filters) => {
 
     const filteredProducts = products.filter(product => {
         /** 
@@ -34,11 +34,20 @@ export const getFilteredProducts = (products: ProductProps[], filters: Filters) 
      
 }
 
-export const getPriceRanges = (filteredProducts: ProductProps[]) => {
+const getPriceRanges = (filteredProducts: ProductProps[]) => {
 
     const prices = filteredProducts.map(product => product.sellingPrice)
     const min = Math.min(...prices)
     const max = Math.max(...prices)
 
     return { min, max }
+}
+
+export {
+    getProductById,
+    getProductByName,
+    getProductsByCategory,
+    getProductsBySubcategory,
+    getFilteredProducts,
+    getPriceRanges
 }
