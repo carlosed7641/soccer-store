@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { UseFetchDataProps } from '../types'
+import { UseFetchDataProps } from '@/types'
 
 export const useFetchData = <T>({ fetchDataFunction }: UseFetchDataProps<T>) => {
     

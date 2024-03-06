@@ -1,4 +1,4 @@
-import { Filters } from '../types'
+import { Filters } from '@/types'
 
 export const findChangedFilter = (filter: Filters, filterState: Filters) => {
 

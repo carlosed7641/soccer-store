@@ -1,6 +1,6 @@
 import { useState } from 'react'
+import { BackToTopButton } from '@/components'
 import { CartButton, HamburgerMenu, NavMobileMenu, Searcher, Logo, Menu, MenuGeneralOptions } from './header/index'
-import { BackToTopButton } from '../index'
 
 export const Header = () => {
 

@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { ProductProps } from '../types'
+import { ProductProps } from '@/types'
 
 interface SearchProductState {
     products: ProductProps[]

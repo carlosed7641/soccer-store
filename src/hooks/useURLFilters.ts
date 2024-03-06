@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
-import { useFiltersStore } from '../store'
-import { useFiltersQuery } from './index'
-import { findChangedFilter, filterOutBadFilters, getValidURLFilters } from '../helpers'
+import { useFiltersStore } from '@/store'
+import { useFiltersQuery } from '@/hooks'
+import { findChangedFilter, filterOutBadFilters, getValidURLFilters } from '@/helpers'
 
 export const useURLFilters = () => {
 

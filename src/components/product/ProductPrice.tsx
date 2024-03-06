@@ -1,5 +1,5 @@
-import { useProductStore } from '../../store'
-import { DiscountTag } from '../shared'
+import { useProductStore } from '@/store'
+import { DiscountTag } from '@/components/shared'
 
 export const ProductPrice = () => {
 

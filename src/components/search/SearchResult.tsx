@@ -1,10 +1,8 @@
 import { useEffect } from 'react'
-import { useSearchProductStore } from '../../store'
-import { Filters, SearchQuantity } from './index'
+import { useSearchProductStore } from '@/store'
+import { Filters, SearchQuantity, ProductsResult, MobileOptions } from '@/components/search'
 import { SortDropdown } from './filters/index'
-import { MobileOptions } from './MobileOptions'
-import { ProductsResult } from './ProductsResult'
-import { useFilteredProducts, useURLFilters } from '../../hooks'
+import { useFilteredProducts, useURLFilters } from '@/hooks'
 
 export const SearchResult = () => {
 

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { IoFilterSharp } from 'react-icons/io5'
+import { useFiltersStore } from '@/store'
 import { SortDropdown, MobileFilters } from './filters/index'
-import { useFiltersStore } from '../../store'
 
 
 export const MobileOptions = () => {

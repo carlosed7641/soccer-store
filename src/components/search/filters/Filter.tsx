@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useSearchProductStore } from '../../../store'
+import { useSearchProductStore } from '@/store'
 import { FilterTitle, FilterValues } from './index'
 
 export const Filter = ({ filter: title }: { filter: string }) => {

@@ -1,4 +1,4 @@
-import { useFiltersStore } from '../../../store'
+import { useFiltersStore } from '@/store'
 
 export const MobileFilterFooter = () => {
     

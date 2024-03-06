@@ -1,5 +1,5 @@
-import { validatePriceRange } from './index'
-import { HIDDEN_FILTERS, products } from '../utils'
+import { validatePriceRange } from '@/helpers'
+import { HIDDEN_FILTERS, products } from '@/utils'
 
 export const filterOutBadFilters = (urlQuery: string[]) => {
 

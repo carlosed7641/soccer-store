@@ -1,4 +1,4 @@
-import { useCartStore } from '../../../store'
+import { useCartStore } from '@/store'
 
 export const TotalProducts = () => {
 

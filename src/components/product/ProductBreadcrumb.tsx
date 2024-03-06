@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { IoHomeOutline } from 'react-icons/io5'
-import { useProductStore } from '../../store'
-import { createLink } from '../../helpers'
+import { useProductStore } from '@/store'
+import { createLink } from '@/helpers'
 
 export const ProductBreadcrumb = () => {
 

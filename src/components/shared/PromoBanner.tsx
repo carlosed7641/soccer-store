@@ -1,5 +1,5 @@
-import { useResize } from '../../hooks/useResize'
-import { BREAKPOINTS } from '../../utils'
+import { useResize } from '@/hooks'
+import { BREAKPOINTS } from '@/utils'
 
 export const PromoBanner = ({ src, padding }: { src: string, padding?: string }) => {
 

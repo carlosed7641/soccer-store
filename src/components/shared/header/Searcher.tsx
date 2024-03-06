@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { IoCloseOutline } from 'react-icons/io5'
 import { BiSearch } from 'react-icons/bi'
-import { useQuery, useResize } from '../../../hooks'
-import { BREAKPOINTS } from '../../../utils'
+import { useQuery, useResize } from '@/hooks'
+import { BREAKPOINTS } from '@/utils'
 
 export const Searcher = () => {
 

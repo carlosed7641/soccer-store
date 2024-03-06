@@ -1,6 +1,6 @@
 import toast, { ToastBar, Toaster } from 'react-hot-toast'
-import { useResize } from '../../hooks/useResize'
-import { BREAKPOINTS } from '../../utils/const'
+import { useResize } from '@/hooks'
+import { BREAKPOINTS } from '@/utils'
 
 export const Toast = () => {
 

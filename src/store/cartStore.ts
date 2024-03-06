@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { Cart } from '../types'
+import { Cart } from '@/types'
 
 interface CartState {
     items: Cart[]

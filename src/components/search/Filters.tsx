@@ -1,6 +1,6 @@
 import { AppliedFilters, ClearFilters, Filter, PriceRange } from './filters/index'
-import { useSearchProductStore } from '../../store'
-import { HIDDEN_FILTERS } from '../../utils'
+import { useSearchProductStore } from '@/store'
+import { HIDDEN_FILTERS } from '@/utils'
 
 export const Filters = () => {
 

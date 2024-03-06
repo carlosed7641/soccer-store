@@ -1,4 +1,4 @@
-import { useProductStore } from '../../store'
+import { useProductStore } from '@/store'
 
 export const ProductImage = () => {
 

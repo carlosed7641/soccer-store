@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { City, Department } from '../types'
+import { City, Department } from '@/types'
 
 export const getDepartments = async (): Promise<Department[]> => {
     try {

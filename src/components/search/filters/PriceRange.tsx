@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Range from '@mui/material/Slider'
-import { useFiltersStore, useSearchProductStore } from '../../../store'
-import { getPriceRanges } from '../../../helpers'
+import { useFiltersStore, useSearchProductStore } from '@/store'
+import { getPriceRanges } from '@/helpers'
 
 export const PriceRange = () => {
 

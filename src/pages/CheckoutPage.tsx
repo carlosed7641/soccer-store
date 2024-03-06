@@ -1,8 +1,8 @@
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useEffect } from 'react'
-import { useCartStore, useCheckoutStepsStore, useOrderFormStore } from '../store'
-import { CartContainer, StepsContainer, SummaryContainer } from '../components'
-import { generateID } from '../helpers'
+import { useCartStore, useCheckoutStepsStore, useOrderFormStore } from '@/store'
+import { CartContainer, StepsContainer, SummaryContainer } from '@/components'
+import { generateID } from '@/helpers'
 
 export const CheckoutPage = () => {
 

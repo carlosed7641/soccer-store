@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useCheckoutStepsStore, useOrderFormStore } from '../../../../store'
-import { useForm } from '../../../../hooks'
-import { PROFILE_FORM_VALIDATIONS } from '../../../../utils'
-import { ErrorMessage, NextStepButton } from '../index'
-import { ClientProfileData, ClientProfileValidData, FormDataValues, FormValidations } from '../../../../types'
+import { useCheckoutStepsStore, useOrderFormStore } from '@/store'
+import { useForm } from '@/hooks'
+import { ErrorMessage, NextStepButton } from '@/components'
+import { PROFILE_FORM_VALIDATIONS } from '@/utils'
+import { ClientProfileData, ClientProfileValidData, FormDataValues, FormValidations } from '@/types'
 
 export const ProfileForm = () => {
 

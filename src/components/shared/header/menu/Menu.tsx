@@ -1,5 +1,5 @@
-import { getMainSubCategories } from '../../../../api'
-import { useFetchData } from '../../../../hooks'
+import { getMainSubCategories } from '@/api'
+import { useFetchData } from '@/hooks'
 import { MenuList } from './MenuList'
 
 export const Menu = () => {

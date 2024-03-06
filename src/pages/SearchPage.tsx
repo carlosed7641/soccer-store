@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
-import { useFiltersStore, useSearchProductStore } from '../store'
-import { EmptySearch, Loading, SearchResult } from '../components'
-import { useQuery } from '../hooks'
-import { getProductByName } from '../helpers'
+import { useFiltersStore, useSearchProductStore } from '@/store'
+import { EmptySearch, Loading, SearchResult } from '@/components'
+import { useQuery } from '@/hooks'
+import { getProductByName } from '@/helpers'
 
 export const SearchPage = () => {
 

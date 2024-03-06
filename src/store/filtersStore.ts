@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { Filters, FiltersState } from '../types'
+import { Filters, FiltersState } from '@/types'
 
 export const useFiltersStore = create<FiltersState>(set => ({
     filters: {},

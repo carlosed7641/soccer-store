@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { Banner, BannersResponse } from '../types'
+import { Banner, BannersResponse } from '@/types'
 
 export const getBanners = async (): Promise<Banner[]> => {
 

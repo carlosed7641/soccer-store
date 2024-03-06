@@ -1,4 +1,4 @@
-import { useOrderFormStore } from '../../../store'
+import { useOrderFormStore } from '@/store'
 
 export const ShippingValue = () => {
 

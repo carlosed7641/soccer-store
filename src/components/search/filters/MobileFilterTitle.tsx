@@ -1,7 +1,7 @@
 import { PiCaretRightBold } from 'react-icons/pi'
-import { useFiltersStore } from '../../../store'
+import { useFiltersStore } from '@/store'
 import { QuantityAppliedFilters } from './index'
-import { translations } from '../../../utils'
+import { translations } from '@/utils'
 
 export const MobileFilterTitle = ({ title }: {title: string}) => {
 
