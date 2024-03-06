@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { useCheckoutStepsStore, useOrderFormStore } from '../../../../store'
-import { ErrorMessage, NextStepButton } from '../index'
-import { useForm } from '../../../../hooks'
-import { getCities, getDepartments } from '../../../../api'
-import { ADRESS_TYPES, SHIPPING_FORM_VALIDATIONS } from '../../../../utils'
-import { Address, AddressValid, City, Department, FormDataValues, FormValidations } from '../../../../types'
+import { useCheckoutStepsStore, useOrderFormStore } from '@/store'
+import { getCities, getDepartments } from '@/api'
+import { ErrorMessage, NextStepButton } from '@/components'
+import { useForm } from '@/hooks'
+import { ADRESS_TYPES, SHIPPING_FORM_VALIDATIONS } from '@/utils'
+import { Address, AddressValid, City, Department, FormDataValues, FormValidations } from '@/types'
 
 export const ShippingForm = () => {
 

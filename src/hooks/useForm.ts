@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { FormDataValues, FormValidations } from '../types'
+import { FormDataValues, FormValidations } from '@/types'
 
 export const useForm = (initialForm: FormDataValues, formValidations: FormValidations) => {
   

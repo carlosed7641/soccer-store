@@ -1,5 +1,5 @@
-import { useCheckoutStepsStore } from '../../../../store'
-import { ProfileForm, ProfileSummary } from './index'
+import { useCheckoutStepsStore } from '@/store'
+import { ProfileForm, ProfileSummary } from '@/components'
 
 export const Profile = () => {
 

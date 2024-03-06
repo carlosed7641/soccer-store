@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { useTotalCart } from '../../../../hooks'
-import { useOrderFormStore } from '../../../../store'
+import { useTotalCart } from '@/hooks'
+import { useOrderFormStore } from '@/store'
 
 export const PaymentForm = () => {
 

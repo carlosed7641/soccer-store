@@ -1,5 +1,5 @@
 import { PiCaretDownBold } from 'react-icons/pi'
-import { translations } from '../../../utils'
+import { translations } from '@/utils'
 
 export const FilterTitle = ({ title }: { title: string }) => {
 

@@ -1,6 +1,6 @@
+import { useFiltersStore, useSearchProductStore } from '@/store'
 import { FilterValues, MobileFilterTitle } from './index'
-import { useFiltersStore, useSearchProductStore } from '../../../store'
-import { HIDDEN_FILTERS } from '../../../utils'
+import { HIDDEN_FILTERS } from '@/utils'
 
 export const MobileFilterContent = () => {
 

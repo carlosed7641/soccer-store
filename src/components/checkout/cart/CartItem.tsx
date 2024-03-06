@@ -1,8 +1,8 @@
 import { FC } from 'react'
 import { Link } from 'react-router-dom'
-import { Quantity, ShippingDisclaimer, DeleteButton } from '../index'
-import { createLink } from '../../../helpers'
-import { Cart } from '../../../types'
+import { Quantity, ShippingDisclaimer, DeleteButton } from '@/components'
+import { createLink } from '@/helpers'
+import { Cart } from '@/types'
 
 export const CartItem: FC<Cart> = ({ product, quantity }) => {
 

@@ -1,7 +1,7 @@
 import { IoCloseOutline } from 'react-icons/io5'
 import { PiCaretRightBold } from 'react-icons/pi'
-import { useFiltersStore } from '../../../store'
-import { translations } from '../../../utils'
+import { useFiltersStore } from '@/store'
+import { translations } from '@/utils'
 
 export const MobileFilterHeader = () => {
 

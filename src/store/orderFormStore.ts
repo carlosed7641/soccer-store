@@ -1,6 +1,6 @@
 import { create } from 'zustand'
-import { OrderForm } from '../types'
-import { INITIAL_ORDER_FORM } from '../utils'
+import { OrderForm } from '@/types'
+import { INITIAL_ORDER_FORM } from '@/utils'
 
 interface OrderFormState {
     orderForm: OrderForm

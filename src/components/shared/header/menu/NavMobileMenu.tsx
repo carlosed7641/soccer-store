@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom'
 import { PiUserCircleLight } from 'react-icons/pi'
 import { HiOutlineHome } from 'react-icons/hi2'
 import { MdOutlineLocalOffer } from 'react-icons/md'
-import { getMainSubCategories } from '../../../../api/mainSubcategories'
-import { useFetchData } from '../../../../hooks/useFetchData'
+import { getMainSubCategories } from '@/api'
+import { useFetchData } from '@/hooks'
 import { MenuList } from './MenuList'
 
 export const NavMobileMenu = () => {

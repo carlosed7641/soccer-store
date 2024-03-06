@@ -1,6 +1,6 @@
-import { useFiltersStore, useSearchProductStore } from '../../../store'
+import { useFiltersStore, useSearchProductStore } from '@/store'
 import { PriceRange } from './index'
-import { FilterValuesProps, ProductProps } from '../../../types'
+import { FilterValuesProps, ProductProps } from '@/types'
 
 
 export const FilterValues = ({ filter, isMobile }: FilterValuesProps) => {

@@ -1,4 +1,4 @@
-import { useCheckoutStepsStore } from '../../../../store'
+import { useCheckoutStepsStore } from '@/store'
 import { ShippingForm, ShippingSummary } from './index'
 
 export const Shipping = () => {

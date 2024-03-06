@@ -1,8 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { useCartStore, useCheckoutStepsStore, useOrderFormStore } from '../../../store'
-import { ShippingValue } from '../'
-import { Total, TotalProducts } from './index'
-import { INITIAL_ORDER_FORM } from '../../../utils'
+import { useCartStore, useCheckoutStepsStore, useOrderFormStore } from '@/store'
+import { ShippingValue, Total, TotalProducts } from '@/components'
+import { INITIAL_ORDER_FORM } from '@/utils'
 
 export const Summary = () => {
 

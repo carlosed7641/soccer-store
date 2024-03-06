@@ -1,5 +1,5 @@
-import { useSearchProductStore } from '../../store'
-import { Product } from '../index'
+import { useSearchProductStore } from '@/store'
+import { Product } from '@/components'
 
 export const ProductsResult = () => {
 

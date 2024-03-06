@@ -1,4 +1,4 @@
-import { useTotalCart } from '../../../hooks'
+import { useTotalCart } from '@/hooks'
 
 export const Total = () => {
    

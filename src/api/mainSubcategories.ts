@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { CategoriesResponse, Category } from '../types'
+import { CategoriesResponse, Category } from '@/types'
 
 export const getMainSubCategories = async (): Promise<Category[]> => {
 

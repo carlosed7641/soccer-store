@@ -1,4 +1,4 @@
-import { PropsHamburguerMenu } from '../../../../types'
+import { PropsHamburguerMenu } from '@/types'
 
 export const HamburgerMenu = ({ isMenuOpen, setIsMenuOpen }: PropsHamburguerMenu) => {
     return (

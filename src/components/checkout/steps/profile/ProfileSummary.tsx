@@ -1,5 +1,5 @@
 import { FaRegEdit } from 'react-icons/fa'
-import { useCheckoutStepsStore, useOrderFormStore } from '../../../../store'
+import { useCheckoutStepsStore, useOrderFormStore } from '@/store'
 
 export const ProfileSummary = () => {
 

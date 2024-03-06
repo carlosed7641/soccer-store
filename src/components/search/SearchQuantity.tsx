@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom'
-import { useSearchProductStore } from '../../store'
-import { decodeParam } from '../../helpers'
+import { useSearchProductStore } from '@/store'
+import { decodeParam } from '@/helpers'
 
 export const SearchQuantity = () => {
 

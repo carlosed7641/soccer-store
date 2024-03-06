@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { useCheckoutStepsStore, useOrderFormStore } from '../../../store'
-import { Profile, Shipping, Payment } from './index'
-import { validHash } from '../../../utils'
+import { useCheckoutStepsStore, useOrderFormStore } from '@/store'
+import { Profile, Shipping, Payment } from '@/components'
+import { validHash } from '@/utils'
 
 export const StepsContainer = () => {
 

@@ -1,5 +1,5 @@
-import { products } from '../utils'
-import { Filters, ProductProps } from '../types'
+import { products } from '@/utils'
+import { Filters, ProductProps } from '@/types'
 
 const getProductById = (id: string) => products.find(product => product.id === Number(id))
 

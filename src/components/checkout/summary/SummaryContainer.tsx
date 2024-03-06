@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { useCartStore, useCheckoutStepsStore } from '../../../store'
-import { EmptySummary, Summary } from '../index'
-import { validHash } from '../../../utils'
+import { useCartStore, useCheckoutStepsStore } from '@/store'
+import { EmptySummary, Summary } from '@/components'
+import { validHash } from '@/utils'
 
 export const SummaryContainer = () => {
 

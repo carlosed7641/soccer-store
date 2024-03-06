@@ -1,6 +1,6 @@
 import { FaRegEdit } from 'react-icons/fa'
-import { useCheckoutStepsStore, useOrderFormStore } from '../../../../store'
-import { formatDays } from '../../../../helpers'
+import { useCheckoutStepsStore, useOrderFormStore } from '@/store'
+import { formatDays } from '@/helpers'
 
 export const ShippingSummary = () => {
 

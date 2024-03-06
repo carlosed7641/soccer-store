@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
-import { useFiltersStore } from '../store'
-import { getFilteredProducts, sortProducts } from '../helpers'
-import { ProductProps } from '../types'
-import { useSearchProductStore } from '../store/searchStore'
+import { useFiltersStore } from '@/store'
+import { getFilteredProducts, sortProducts } from '@/helpers'
+import { ProductProps } from '@/types'
+import { useSearchProductStore } from '@/store'
 
 export const useFilteredProducts = (products: ProductProps[], sort: string) => {
     

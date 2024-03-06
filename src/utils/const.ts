@@ -1,5 +1,5 @@
 import { Settings } from 'react-slick'
-import { Address, Breakpoints, FooterItemsProps, ItemsProps, ProductProps, Translations } from '../types'
+import { Address, Breakpoints, FooterItemsProps, ItemsProps, ProductProps, Translations } from '@/types'
 
 export const MAIN_SLIDER_SETTINGS: Settings = {
     infinite: true,
@@ -64,6 +64,10 @@ export const SORT_OPTIONS = [
     {
         id: 'lowest-price',
         value: 'Precio más bajo'
+    },
+    {
+        id: 'highest-discount',
+        value: 'Mayor descuento'
     }
 ]
 

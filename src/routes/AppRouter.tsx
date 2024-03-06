@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
-import { Layout } from '../layout'
-import { CheckoutPage, CategoryPage, HomePage, ProductPage, SearchPage, OrderPlacedPage, NotFoundPage } from '../pages'
+import { Layout } from '@/layout'
+import { CheckoutPage, CategoryPage, HomePage, ProductPage, SearchPage, OrderPlacedPage, NotFoundPage } from '@/pages'
 
 export const AppRouter = () => {
   return (

@@ -1,4 +1,4 @@
-import { LeaguesCarousel, MainSlider, ProductList, PromisesList, PromoBanner } from '../components'
+import { LeaguesCarousel, MainSlider, ProductList, PromisesList, PromoBanner } from '@/components'
 
 export const HomePage = () => {
     return (

@@ -1,8 +1,8 @@
 import { PiCaretDownBold, PiCaretUpBold } from 'react-icons/pi'
-import { useSearchProductStore } from '../../../store'
-import { useComponentVisible } from '../../../hooks'
-import { sortProducts } from '../../../helpers'
-import { SORT_OPTIONS } from '../../../utils'
+import { useSearchProductStore } from '@/store'
+import { useComponentVisible } from '@/hooks'
+import { sortProducts } from '@/helpers'
+import { SORT_OPTIONS } from '@/utils'
 
 export const SortDropdown = () => {
 
@@ -44,7 +44,7 @@ export const SortDropdown = () => {
           {
             SORT_OPTIONS.map((option, idx) => (
               <li className={`${sort === option.id ? 'bg-[color:var(--success)] text-[color:var(--bg-color-secondary)]' : 'hover:bg-[color:var(--secondary-color)]'} px-1.5`} key={idx}>
-                <button className="flex justify-start w-full px-2" onClick={() => handleClick(option.id)}>
+                <button className="flex justify-start w-full" onClick={() => handleClick(option.id)}>
                   <span>{option.value}</span>
                 </button>
               </li>

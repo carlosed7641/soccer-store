@@ -1,5 +1,5 @@
 import toast from 'react-hot-toast'
-import { useCartStore, useProductStore } from '../../store'
+import { useCartStore, useProductStore } from '@/store'
 
 interface PropsAddToCartButton {
     quantity: number

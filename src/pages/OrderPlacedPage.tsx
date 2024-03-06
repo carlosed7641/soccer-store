@@ -1,8 +1,8 @@
 // import { useParams } from 'react-router-dom'
 
 import { Link, Navigate } from 'react-router-dom'
-import { formatDays } from '../helpers'
-import { OrderForm } from '../types'
+import { formatDays } from '@/helpers'
+import { OrderForm } from '@/types'
 
 export const OrderPlacedPage = () => {
  

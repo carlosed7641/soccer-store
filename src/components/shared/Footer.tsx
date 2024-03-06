@@ -1,5 +1,5 @@
 import { FooterItem } from './footer/FooterItem'
-import { footerItems } from '../../utils'
+import { footerItems } from '@/utils'
 
 export const Footer = () => {
 

@@ -1,7 +1,7 @@
 
 import { useState } from 'react'
-import { useCartStore } from '../../../store/cartStore'
-import { options } from '../../../utils'
+import { useCartStore } from '@/store'
+import { options } from '@/utils'
 
 interface Props {
     id: number
