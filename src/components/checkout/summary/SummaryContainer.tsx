@@ -1,22 +1,22 @@
-import { useEffect } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+//import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useCartStore, useCheckoutStepsStore } from '@/store'
 import { EmptySummary, Summary } from '@/components'
-import { validHash } from '@/utils'
+//import { validHash } from '@/utils'
 
 export const SummaryContainer = () => {
 
-    const navigate = useNavigate()
+    //const navigate = useNavigate()
     const { hash } = useLocation()
     const { items } = useCartStore()
     const { setStep } = useCheckoutStepsStore()
 
-    useEffect(() => {
+    // useEffect(() => {
 
-        if (hash === '#cart') setStep(0)
-        if (!validHash.includes(hash)) navigate(-1)
+    //     if (hash === '#cart') setStep(0)
+    //     if (!validHash.includes(hash)) navigate(-1)
 
-    }, [hash, setStep]) // eslint-disable-line react-hooks/exhaustive-deps
+    // }, [hash, setStep]) // eslint-disable-line react-hooks/exhaustive-deps
 
 
     return (
@@ -26,7 +26,12 @@ export const SummaryContainer = () => {
                 <span>Resumen de compra</span>
                 {
                     hash !== '#cart' &&
-                    <Link to="#cart" onClick={()=> setStep(0)} className="text-[color:var(--success)] font-bold text-sm underline">Volver al carrito</Link>
+                    <Link to="#cart"
+                        onClick={()=> setStep(0)} 
+                        className="text-[color:var(--success)] font-bold text-sm underline"
+                    >
+                        Volver al carrito
+                    </Link>
                 }
             </div>
             <hr />

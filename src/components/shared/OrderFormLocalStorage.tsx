@@ -3,7 +3,7 @@ import { useOrderFormStore } from '@/store'
 
 export const OrderFormLocalStorage = () => {
 
-    const { orderForm, updateOrderForm } = useOrderFormStore()
+    const { orderForm, updateOrderForm, setLoadingOrderForm } = useOrderFormStore()
 
     useEffect(() => {
 
@@ -15,7 +15,7 @@ export const OrderFormLocalStorage = () => {
 
             updateOrderForm(parsedOrderForm)
 
-        }
+        } else setLoadingOrderForm(false)
 
     }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -25,7 +25,9 @@ export const OrderFormLocalStorage = () => {
 
         localStorage.setItem('orderForm', JSON.stringify(orderForm))
 
-    }, [orderForm])
+        setLoadingOrderForm(false)
+
+    }, [orderForm, setLoadingOrderForm])
 
     return null
 

@@ -5,7 +5,7 @@ import { INITIAL_ORDER_FORM } from '@/utils'
 
 export const Summary = () => {
 
-    const { items } = useCartStore()
+    const { items, loadCart } = useCartStore()
     const { hash } = useLocation()
     const { step, setStep } = useCheckoutStepsStore()
     const { orderForm, updateOrderForm } = useOrderFormStore()
@@ -14,9 +14,9 @@ export const Summary = () => {
     const goToStep = () => {
 
         const { completeSteps } = orderForm
-
+        
         if (completeSteps === 3) return setStep(3)
-
+        
         setStep(completeSteps + 1)
 
     }
@@ -27,11 +27,14 @@ export const Summary = () => {
 
         if (!orderFormId) throw new Error('orderFormId is required')
 
+        //TODO: Send order to server
         localStorage.setItem('order', JSON.stringify(orderForm))
         localStorage.removeItem('cart')
         localStorage.removeItem('orderForm')
 
         updateOrderForm(INITIAL_ORDER_FORM)
+        loadCart([])
+
 
         navigate(`/checkout/orderPlaced/${orderFormId}`)
 
@@ -55,17 +58,17 @@ export const Summary = () => {
                 <Total />
             </div>
             {
-                hash === '#cart' &&
-                <>
-                    <button onClick={goToStep} className="text-center first-letter bg-[color:var(--success)] rounded-lg py-2 text-[color:var(--bg-color-secondary)] font-bold">Continuar compra</button>
-                    <Link to="/" className="text-center underline font-bold text-[color:var(--success)] hidden lg:block">Buscar más productos</Link>
-                </>
-            }
-            {
-                orderForm.completeSteps === 3 && step === 3 &&
-                <>
-                    <button onClick={goToOrderPlaced} className="text-center first-letter bg-[color:var(--success)] rounded-lg py-2 text-[color:var(--bg-color-secondary)] font-bold">Finalizar compra</button>
-                </>
+                hash === '#cart' ?
+                    <>
+                        <button onClick={goToStep} className="text-center first-letter bg-[color:var(--success)] rounded-lg py-2 text-[color:var(--bg-color-secondary)] font-bold">Continuar compra</button>
+                        <Link to="/" className="text-center underline font-bold text-[color:var(--success)] hidden lg:block">Buscar más productos</Link>
+                    </>
+                    :
+                    orderForm.completeSteps === 3 && step === 3 &&
+                    <>
+                        <button onClick={goToOrderPlaced} className="text-center first-letter bg-[color:var(--success)] rounded-lg py-2 text-[color:var(--bg-color-secondary)] font-bold">Finalizar compra</button>
+                    </>
+
             }
         </>
     )

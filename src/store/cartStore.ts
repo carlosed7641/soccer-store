@@ -3,6 +3,8 @@ import { Cart } from '@/types'
 
 interface CartState {
     items: Cart[]
+    loadingCart: boolean
+    setLoadingCart: (loading: boolean) => void
     addToCart: (item: Cart) => void
     updateQuantity: (id: number, quantity: number) => void
     removeFromCart: (id: number) => void
@@ -11,6 +13,8 @@ interface CartState {
 
 export const useCartStore = create<CartState>(set => ({
     items: [],
+    loadingCart: true,
+    setLoadingCart: loadingCart => set({ loadingCart }),
     addToCart: item =>
         set(state => {
             const existingItem = state.items.find(e => e.product.id === item.product.id)
