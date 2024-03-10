@@ -10,6 +10,8 @@ export const PaymentForm = () => {
     const selectedMethodClass = "h-2 p-2 border-2 border-[color:var(--bg-color-secondary)] rounded-full bg-[color:var(--success)]"
     const notSelectedMethodClass = "h-2 p-2 border-2 border-[color:var(--success)] bg-[color:var(--bg-color-secondary)] rounded-full"
 
+    const orderTotal = total.toLocaleString('DE-de')
+
     useEffect(() => {
 
         if (!paymentMethodActive.length) return
@@ -42,7 +44,7 @@ export const PaymentForm = () => {
                             <div className="p-3 border rounded-lg">
                                 <p className="flex flex-col gap-3">
                                     <span className="text-[var(--text-secondary)]">Tarjeta de crédito o débito</span>
-                                    <span>Total: ${total}</span>
+                                    <span>Total: ${orderTotal}</span>
                                 </p>
                             </div>
                         }
@@ -57,7 +59,7 @@ export const PaymentForm = () => {
                             <div className="p-3 border rounded-lg">
                                 <p className="flex flex-col gap-3">
                                     <span className="text-[var(--text-secondary)]">PSE</span>
-                                    <span>Total: ${total}</span>
+                                    <span>Total: ${orderTotal}</span>
                                 </p>
                             </div>
                         }
@@ -74,7 +76,7 @@ export const PaymentForm = () => {
                                 <p className="flex flex-col gap-3">
                                     <span className="text-[var(--text-secondary)]">Paga en efectivo al recibir tu pedido</span>
                                     <span className="text-[var(--text-secondary)]">No. de cuenta: <b>9876543</b></span>
-                                    <span>Total: ${total}</span>
+                                    <span>Total: ${orderTotal}</span>
                                 </p>
                             </div>
                         }

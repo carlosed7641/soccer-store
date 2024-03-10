@@ -7,7 +7,6 @@ import { OrderForm } from '@/types'
 export const OrderPlacedPage = () => {
  
   // const { orderFormId } = useParams()
-  
   //Temporalmente se usará el localStorage para simular la consulta a la API y obtener la información de la orden
   const { orderFormId, clientProfileData, paymentData, shippingData, items, total } = JSON.parse(localStorage.getItem('order') || '{}') as OrderForm
 

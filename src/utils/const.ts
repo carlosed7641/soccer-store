@@ -71,7 +71,7 @@ export const SORT_OPTIONS = [
     }
 ]
 
-export const validHash = ['#cart', '#profile', '#shipping', '#payment']
+export const validHash = ['#profile', '#shipping', '#payment']
 
 export const translations: Translations = {
     brand: 'Marca',
