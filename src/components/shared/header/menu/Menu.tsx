@@ -4,11 +4,11 @@ import { MenuList } from './MenuList'
 
 export const Menu = () => {
 
-    const { data: mainSubCategories, loading } = useFetchData({ fetchDataFunction: getMainSubCategories })
+    const { data: mainSubCategories } = useFetchData({ fetchDataFunction: getMainSubCategories })
 
     return (
         <ul className="flex items-center gap-3 pt-4">
-            {loading ? <span className="text-sm text-[var(--text-secondary)] font-light">Cargando...</span> :
+            {
                 mainSubCategories?.map(({ name, category, id }) => (
                     <MenuList
                         name={name}

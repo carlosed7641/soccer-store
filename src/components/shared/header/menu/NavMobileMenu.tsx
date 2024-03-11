@@ -8,7 +8,7 @@ import { MenuList } from './MenuList'
 
 export const NavMobileMenu = () => {
 
-    const { data: mainSubcategories, loading } = useFetchData({fetchDataFunction: getMainSubCategories})
+    const { data: mainSubcategories } = useFetchData({fetchDataFunction: getMainSubCategories})
     //TODO: Implementar el usuario logueado
     const user = 'usuario'
 
@@ -42,8 +42,7 @@ export const NavMobileMenu = () => {
                 </li>
             </ul>
             <ul className="px-4 py-2">
-                {loading ? 'Cargando...' :
-                    mainSubcategories?.map(({ name, category, id }) => (
+                { mainSubcategories?.map(({ name, category, id }) => (
                         <MenuList 
                             name={name}
                             category={category}
