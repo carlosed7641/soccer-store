@@ -1,11 +1,12 @@
 import axios from 'axios'
-import { CategoriesResponse, Category } from '@/types'
+import { Category } from '@/types'
 
 export const getMainSubCategories = async (): Promise<Category[]> => {
 
     try {
-        const { data } = await axios.get<CategoriesResponse>('/categories.json')
-        return data.mainSubcategories 
+        const { data } = await axios.get<Category[]>('/categories.json')
+
+        return data 
 
     } catch (error) {
         return []

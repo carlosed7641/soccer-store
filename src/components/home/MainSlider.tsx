@@ -6,13 +6,11 @@ import { MAIN_SLIDER_SETTINGS, BREAKPOINTS } from '@/utils'
 
 export const MainSlider = () => {
 
-  const { data: banners, loading } = useFetchData({ fetchDataFunction: getBanners })
+  const { data: banners } = useFetchData({ fetchDataFunction: getBanners })
   const { width } = useResize()
 
   return (
-
-    loading ? <></> :
-
+    <div className="bg-[color:var(--placeholder-color)] aspect-[16/15] lg:aspect-[205/64]">
       <Slider {...MAIN_SLIDER_SETTINGS}>
         {
           banners?.map(({ id, url, src, alt, target }) => (
@@ -22,6 +20,6 @@ export const MainSlider = () => {
           ))
         }
       </Slider>
-
+    </div>
   )
 }
