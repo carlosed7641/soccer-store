@@ -2,13 +2,13 @@ import { Link } from 'react-router-dom'
 import { PiUserCircleLight } from 'react-icons/pi'
 import { HiOutlineHome } from 'react-icons/hi2'
 import { MdOutlineLocalOffer } from 'react-icons/md'
-import { getMainSubCategories } from '@/api'
+import { getSubcategories } from '@/api'
 import { useFetchData } from '@/hooks'
 import { MenuList } from './MenuList'
 
 export const NavMobileMenu = () => {
 
-    const { data: mainSubcategories } = useFetchData({fetchDataFunction: getMainSubCategories})
+    const { data: subcategories } = useFetchData({fetchDataFunction: getSubcategories})
     //TODO: Implementar el usuario logueado
     const user = 'usuario'
 
@@ -42,10 +42,10 @@ export const NavMobileMenu = () => {
                 </li>
             </ul>
             <ul className="px-4 py-2">
-                { mainSubcategories?.map(({ name, category, id }) => (
+                { subcategories?.map(({ name, category, id }) => (
                         <MenuList 
                             name={name}
-                            category={category}
+                            category={category.name}
                             classes={{ listItem: 'leading-5 p-3', link: '', linkText: 'text-sm' }}
                             key={id} 
                         />

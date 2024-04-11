@@ -18,17 +18,17 @@ export const ProductBreadcrumb = () => {
                 </Link>
                 <span className="text-[color:var(--text-color)] text-xs lg:text-base">/</span>
             </div>
-            <div className="flex gap-2" key={product.category}>
+            <div className="flex gap-2" key={product.subcategory.name}>
                 <Link
-                    to={createLink(`/c/${product.category}`)}
+                    to={createLink(`/c/${product.subcategory.category.name}`)}
                     className="text-[color:var(--success)] underline text-xs lg:text-base">
-                    {product.category}
+                    {product.subcategory.category.name}
                 </Link>
                 <span className="text-[color:var(--text-color)] text-xs lg:text-base">/</span>
                 <Link
-                    to={createLink(`/c/${product.category}/${product.subcategory}`)}
+                    to={createLink(`/c/${product.subcategory.category.name}/${product.subcategory.name}`)}
                     className="text-[color:var(--success)] underline text-xs lg:text-base">
-                    {product.subcategory}
+                    {product.subcategory.name}
                 </Link>
                 <span className="text-[color:var(--text-color)] text-xs lg:text-base">/</span>
             </div>
