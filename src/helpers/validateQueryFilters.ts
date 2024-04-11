@@ -1,5 +1,6 @@
 import { validatePriceRange } from '@/helpers'
-import { HIDDEN_FILTERS, products } from '@/utils'
+import { ProductProps } from '@/types'
+import { HIDDEN_FILTERS } from '@/utils'
 
 export const filterOutBadFilters = (urlQuery: string[]) => {
 
@@ -9,14 +10,14 @@ export const filterOutBadFilters = (urlQuery: string[]) => {
     
 }
 
-export const getValidURLFilters = (urlFilters: string[]) => {
+export const getValidURLFilters = (product: ProductProps, urlFilters: string[]) => {
 
     return urlFilters.map(filter => {
 
         const [key, values] = filter.split('=')
 
         // To filter out bad keys
-        if (key !== 'price' && (!Object.keys(products[0]).includes(key) || HIDDEN_FILTERS.includes(key))) return
+        if (key !== 'price' && (!Object.keys(product).includes(key) || HIDDEN_FILTERS.includes(key))) return
 
         if (key === 'price') {
             const isValidPrice = validatePriceRange(values)

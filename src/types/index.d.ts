@@ -1,13 +1,14 @@
 import React from 'react'
 
+
 interface Category {
+    _id: number
+    name: string
+}
+interface Subcategory {
     id: number
     name: string
-    category: string
-}
-
-interface CategoriesResponse {
-    mainSubcategories: Category[]
+    category: Category
 }
 
 interface SourceImages {
@@ -53,16 +54,35 @@ interface PromiseItemProps {
     icon: React.ReactNode
 }
 
+interface CategoryResponse {
+    _id: string
+    name: string
+}
+
+interface SubcategoryResponse {
+    _id: string
+    name: string
+    category: CategoryResponse
+}
+
+interface ProductResponse {
+    total: number
+    products: ProductProps[]
+}
+
 interface ProductProps {
     id: number
     image: string
     name: string
     brand: string
     reference: string
-    category: string
-    subcategory: string
+    subcategory: SubcategoryResponse
     sellingPrice: number
     listPrice: number
+    status: boolean
+    stock: number
+    description?: string
+    productId: string
 }
 
 interface DiscountTagProps {

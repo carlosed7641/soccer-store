@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useProductStore } from '@/store'
 import { ProductImage, ProductInfo, ProductPrice, ProductQuantity, AddToCartButton, Toast, PromoBanner, Loading, ProductBreadcrumb } from '@/components'
-import { getProductById } from '@/helpers'
+import { getProducts } from '@/api/products'
 
 export const ProductPage = () => {
 
@@ -14,13 +14,20 @@ export const ProductPage = () => {
 
   useEffect(() => {
 
-    const product = getProductById(id!)
+    const fetchProduct = async () => {
 
-    if (!product) return navigate('/404', { replace: true })
+      const { products } = await getProducts('productId', id!)
 
-    setProduct(product)
+      if (!products.length) return navigate('/404', { replace: true })
 
-    setLoading(false)
+      setProduct(products[0])
+
+      setLoading(false)
+
+
+    }
+
+    fetchProduct()
 
   }, [id, setProduct, navigate])
 

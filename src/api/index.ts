@@ -1,3 +1,3 @@
 export * from './banners'
-export * from './mainSubcategories'
+export * from './subcategories'
 export * from './shipping'

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { useFiltersStore, useSearchProductStore } from '@/store'
 import { SearchResult, Loading } from '@/components'
-import { decodeParam, getProductsByCategory, getProductsBySubcategory } from '@/helpers'
+import { decodeParam } from '@/helpers'
+import { getProducts } from '@/api/products'
 
 export const CategoryPage = () => {
 
@@ -17,18 +18,24 @@ export const CategoryPage = () => {
 
     setLoading(true)
 
-    if (subcategoryParam) {
-      const subcategory = decodeParam(subcategoryParam)
-      const currentProducts = getProductsBySubcategory(subcategory)
-      setProducts(currentProducts)
-    } else {
-      const category = decodeParam(categoryParam)
-      const currentProducts = getProductsByCategory(category)
-      setProducts(currentProducts)
+    const fetchProduct = async () => {
+
+      if (subcategoryParam) {
+        const subcategory = decodeParam(subcategoryParam)
+        const { products: currentProducts } = await getProducts('subcategory', subcategory)
+        setProducts(currentProducts)
+      } else {
+        const category = decodeParam(categoryParam)
+        const { products: currentProducts } = await getProducts('category', category)
+        setProducts(currentProducts)
+      }
+
+      setLoading(false)
+      clearFilters()
     }
 
-    setLoading(false)
-    clearFilters()
+
+    fetchProduct()
 
   }, [categoryParam, subcategoryParam, setProducts, clearFilters])
 

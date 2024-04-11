@@ -3,7 +3,7 @@ import { Navigate, useLocation } from 'react-router-dom'
 import { useFiltersStore, useSearchProductStore } from '@/store'
 import { EmptySearch, Loading, SearchResult } from '@/components'
 import { useQuery } from '@/hooks'
-import { getProductByName } from '@/helpers'
+import { getProducts } from '@/api/products'
 
 export const SearchPage = () => {
 
@@ -18,12 +18,17 @@ export const SearchPage = () => {
 
     setLoading(true)
 
-    const products = getProductByName(search)
+    const fetchProduct = async () => {
 
-    setProducts(products)
+      const { products } = await getProducts('name', search)
 
-    setLoading(false)
-    clearFilters()
+      setProducts(products)
+      clearFilters()
+      setLoading(false)
+
+    }
+
+    fetchProduct()
 
   }, [search, setProducts, clearFilters])
 

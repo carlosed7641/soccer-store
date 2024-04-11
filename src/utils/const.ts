@@ -1,6 +1,8 @@
 import { Settings } from 'react-slick'
 import { Address, Breakpoints, FooterItemsProps, ItemsProps, ProductProps, Translations } from '@/types'
 
+export const API_URL = import.meta.env.VITE_API_URL
+
 export const MAIN_SLIDER_SETTINGS: Settings = {
     infinite: true,
     dots: true,
@@ -46,7 +48,10 @@ export const BREAKPOINTS: Breakpoints = {
 
 export const options = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
-export const HIDDEN_FILTERS = ['id', 'name', 'image', 'listPrice', 'reference', 'categoryPath', 'sellingPrice']
+export const HIDDEN_FILTERS = [
+'id', 'name', 'image', 'listPrice', 
+'reference', 'categoryPath', 'sellingPrice', 'productId',
+'status', 'stock', 'description']
 
 export const SORT_OPTIONS = [
     {
@@ -160,118 +165,7 @@ export const INITIAL_ORDER_FORM = {
 }
 
 /** Temporal */
-export const products: ProductProps[] = [
-    {
-        id: 1,
-        image: 'https://picsum.photos/id/456/1200/1200',
-        name: 'Camiseta Bayern Munich',
-        brand: 'Adidas',
-        reference: 'ABC123',
-        category: 'Camisetas',
-        subcategory: 'Bundesliga',
-        sellingPrice: 45_000,
-        listPrice: 90_000
-    },
-    {
-        id: 2,
-        image: 'https://picsum.photos/id/404/1200/1200',
-        name: 'Camiseta Real Madrid',
-        brand: 'Adidas',
-        reference: 'ABC124',
-        category: 'Camisetas',
-        subcategory: 'La Liga',
-        sellingPrice: 85_000,
-        listPrice: 90_000
-    },
-    {
-        id: 3,
-        image: 'https://picsum.photos/id/341/1200/1200',
-        name: 'Camiseta Paris Saint Germain',
-        brand: 'Nike',
-        reference: 'ABC125',
-        category: 'Camisetas',
-        subcategory: 'Ligue 1',
-        sellingPrice: 70_000,
-        listPrice: 85_000
-    },
-    {
-        id: 4,
-        image: 'https://picsum.photos/id/501/1200/1200',
-        name: 'Camiseta Chelsea',
-        brand: 'Nike',
-        reference: 'ABC126',
-        category: 'Camisetas',
-        subcategory: 'Premier League',
-        sellingPrice: 60_000,
-        listPrice: 60_000
-    },
-    {
-        id: 5,
-        image: 'https://picsum.photos/id/420/1200/1200',
-        name: 'Camiseta Manchester City',
-        brand: 'Puma',
-        reference: 'ABC127',
-        category: 'Camisetas',
-        subcategory: 'Premier League',
-        sellingPrice: 55_000,
-        listPrice: 65_000
-    },
-    {
-        id: 6,
-        image: 'https://picsum.photos/id/411/1200/1200',
-        name: 'Camiseta Borussia Dortmund',
-        brand: 'Puma',
-        reference: 'ABC128',
-        category: 'Camisetas',
-        subcategory: 'Bundesliga',
-        sellingPrice: 105_000,
-        listPrice: 110_000
-    },
-    {
-        id: 7,
-        image: 'https://picsum.photos/id/380/1200/1200',
-        name: 'Camiseta Barcelona',
-        brand: 'Nike',
-        reference: 'ABC129',
-        category: 'Camisetas',
-        subcategory: 'La Liga',
-        sellingPrice: 80_000,
-        listPrice: 80_000
-    },
-    {
-        id: 8,
-        image: 'https://picsum.photos/id/447/1200/1200',
-        name: 'Camiseta Liverpool',
-        brand: 'Nike',
-        reference: 'ABC130',
-        category: 'Camisetas',
-        subcategory: 'Premier League',
-        sellingPrice: 75_000,
-        listPrice: 85_000
-    },
-    {
-        id: 9,
-        image: 'https://picsum.photos/id/455/1200/1200',
-        name: 'Camiseta Ajax',
-        brand: 'Adidas',
-        reference: 'ABC131',
-        category: 'Camisetas',
-        subcategory: 'Otras ligas',
-        sellingPrice: 55_000,
-        listPrice: 70_000
-    },
-    {
-        id: 10,
-        image: 'https://picsum.photos/id/458/1200/1200',
-        name: 'Camiseta Atlético de Madrid',
-        brand: 'Nike',
-        reference: 'ABC132',
-        category: 'Camisetas',
-        subcategory: 'La Liga',
-        sellingPrice: 65_000,
-        listPrice: 85_000
-    }
-]
+export const products: ProductProps[] = []
 
 export const footerItems: FooterItemsProps[] = [
     {
