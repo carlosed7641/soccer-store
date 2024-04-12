@@ -5,12 +5,12 @@ export const HomePage = () => {
         <main className="max-w-7xl m-auto">
             <MainSlider />
             <PromisesList />
-            <ProductList title="Lo mejor en descuento" />
+            <ProductList collectionId="1" />
             <PromoBanner src="https://picsum.photos" padding="p-2" />
-            <ProductList title="Las más vendidas" />
+            <ProductList collectionId="2" />
             <PromoBanner src="https://picsum.photos" padding="p-2" />
             <LeaguesCarousel />
-            <ProductList title="Nuevas camisetas" />
+            <ProductList collectionId="3" />
         </main>
     )
 }
