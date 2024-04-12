@@ -226,3 +226,11 @@ interface FormValidations {
 interface FormDataValues {
     [key: string]: string | boolean
 }
+
+interface CollectionResponse {
+    title: string
+    status: boolean
+    collectionId: string
+    products: ProductProps[]
+    id: string
+}
