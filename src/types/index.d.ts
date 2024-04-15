@@ -11,21 +11,16 @@ interface Subcategory {
     category: Category
 }
 
-interface SourceImages {
-    desktop: string
-    mobile: string
-}
-
-interface Banner {
-    id: number
-    alt: string
-    url: string
-    target?: string
-    src: SourceImages
-}
-
 interface BannersResponse {
-    banners: Banner[]
+    title: string
+    link: {
+        url: string
+        target: string
+    },
+    src: {
+        desktop: string
+        mobile: string
+    }
 }
 
 interface MenuListProps {
@@ -220,7 +215,7 @@ interface OrderForm {
 }
 
 interface FormValidations {
-    [key: string]: [(value: string | boolean)=> boolean, string]
+    [key: string]: [(value: string | boolean) => boolean, string]
 }
 
 interface FormDataValues {
