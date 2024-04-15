@@ -1,14 +1,18 @@
 import axios from 'axios'
-import { Banner, BannersResponse } from '@/types'
+import { API_URL } from '@/utils'
+import { BannersResponse } from '@/types'
 
-export const getBanners = async (): Promise<Banner[]> => {
+export const getBanners = async (): Promise<BannersResponse[]> => {
+
+    const url = `${API_URL}/main-banners`
 
     try {
-        const { data } = await axios.get<BannersResponse>('/banners.json')
-        return data.banners
+        const { data } = await axios.get<BannersResponse[]>(url)
+
+        return data
 
     } catch (error) {
-        console.error('Error: ', error)
+    
         return []
     }
 }
