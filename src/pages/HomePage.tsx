@@ -6,9 +6,9 @@ export const HomePage = () => {
             <MainSlider />
             <PromisesList />
             <ProductList collectionId="1" />
-            <PromoBanner src="https://picsum.photos" padding="p-2" />
+            <PromoBanner promoId="1" padding="p-2" />
             <ProductList collectionId="2" />
-            <PromoBanner src="https://picsum.photos" padding="p-2" />
+            <PromoBanner promoId="2" padding="p-2" />
             <LeaguesCarousel />
             <ProductList collectionId="3" />
         </main>

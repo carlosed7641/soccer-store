@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { API_URL } from '@/utils'
-import { BannersResponse } from '@/types'
+import { BannersResponse, SecondaryBannerResponse } from '@/types'
 
 export const getBanners = async (): Promise<BannersResponse[]> => {
 
@@ -15,4 +15,19 @@ export const getBanners = async (): Promise<BannersResponse[]> => {
     
         return []
     }
+}
+
+export const getSecondaryBannerById = async (id: string): Promise<SecondaryBannerResponse | null> => {
+    
+        const url = `${API_URL}/secondary-banners/${id}`
+    
+        try {
+            const { data } = await axios.get<SecondaryBannerResponse>(url)
+    
+            return data
+    
+        } catch (error) {
+        
+            return null
+        }
 }
