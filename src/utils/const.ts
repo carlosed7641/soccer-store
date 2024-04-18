@@ -1,5 +1,5 @@
 import { Settings } from 'react-slick'
-import { Address, Breakpoints, FooterItemsProps, ItemsProps, ProductProps, Translations } from '@/types'
+import { Address, Breakpoints, FooterItemsProps, Translations } from '@/types'
 
 export const API_URL = import.meta.env.VITE_API_URL
 
@@ -165,8 +165,6 @@ export const INITIAL_ORDER_FORM = {
 }
 
 /** Temporal */
-export const products: ProductProps[] = []
-
 export const footerItems: FooterItemsProps[] = [
     {
         title: 'Camisetas',
@@ -239,53 +237,5 @@ export const footerItems: FooterItemsProps[] = [
                 link: '/'
             }
         ]
-    }
-]
-
-export const teams: ItemsProps[] = [
-    {
-        id: 2,
-        name: 'Real Madrid',
-        link: 'https://media.api-sports.io/football/teams/541.png'
-    },
-    {
-        id: 7,
-        name: 'Barcelona',
-        link: 'https://media.api-sports.io/football/teams/529.png'
-    },
-    {
-        id: 8,
-        name: 'Liverpool',
-        link: 'https://media.api-sports.io/football/teams/40.png'
-    },
-    {
-        id: 5,
-        name: 'Manchester City',
-        link: 'https://media.api-sports.io/football/teams/50.png'
-    },
-    {
-        id: 4,
-        name: 'Chelsea',
-        link: 'https://media.api-sports.io/football/teams/49.png'
-    },
-    {
-        id: 1,
-        name: 'Bayern Munich',
-        link: 'https://media.api-sports.io/football/teams/157.png'
-    },
-    {
-        id: 6,
-        name: 'Borussia Dortmund',
-        link: 'https://media.api-sports.io/football/teams/165.png'
-    },
-    {
-        id: 3,
-        name: 'Paris Saint-Germain',
-        link: 'https://media.api-sports.io/football/teams/85.png'
-    },
-    {
-        id: 9,
-        name: 'Ajax',
-        link: 'https://media.api-sports.io/football/teams/194.png'
     }
 ]

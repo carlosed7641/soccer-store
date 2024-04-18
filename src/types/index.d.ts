@@ -11,6 +11,12 @@ interface Subcategory {
     category: Category
 }
 
+interface FeaturedBrandsResponse {
+    name: string
+    image: string
+    productId: string
+}
+
 interface BannersResponse {
     title: string
     link: {
@@ -95,11 +101,6 @@ interface DiscountTagProps {
     fontSize?: string
 }
 
-interface ItemsProps {
-    id: number
-    name: string
-    link: string
-}
 interface FooterItems {
     name: string
     link: string
