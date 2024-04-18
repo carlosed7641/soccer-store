@@ -23,6 +23,15 @@ interface BannersResponse {
     }
 }
 
+interface SecondaryBannerResponse {
+    title: string
+    bannerId: string
+    src: {
+        desktop: string
+        mobile: string
+    }
+}
+
 interface MenuListProps {
     name: string
     category: string
