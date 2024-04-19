@@ -17,6 +17,13 @@ interface FeaturedBrandsResponse {
     productId: string
 }
 
+interface PaymentMethodsResponse {
+    id: string
+    name: string
+    description?: string
+    accountNumber?: string
+}
+
 interface BannersResponse {
     title: string
     link: {
