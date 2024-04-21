@@ -1,14 +1,14 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useCartStore, useCheckoutStepsStore, useOrderFormStore } from '@/store'
 import { ShippingValue, Total, TotalProducts } from '@/components'
-import { INITIAL_ORDER_FORM } from '@/utils'
+import { setOrder } from '@/api'
 
 export const Summary = () => {
 
-    const { items, loadCart } = useCartStore()
+    const { items } = useCartStore()
     const { hash } = useLocation()
     const { step, setStep } = useCheckoutStepsStore()
-    const { orderForm, updateOrderForm } = useOrderFormStore()
+    const { orderForm } = useOrderFormStore()
     const navigate = useNavigate()
 
     const goToStep = () => {
@@ -21,20 +21,16 @@ export const Summary = () => {
 
     }
 
-    const goToOrderPlaced = () => {
+    const goToOrderPlaced = async () => {
 
         const { orderFormId } = orderForm
 
         if (!orderFormId) throw new Error('orderFormId is required')
 
-        //TODO: Send order to server
-        localStorage.setItem('order', JSON.stringify(orderForm))
+        await setOrder(orderForm)
+
         localStorage.removeItem('cart')
         localStorage.removeItem('orderForm')
-
-        updateOrderForm(INITIAL_ORDER_FORM)
-        loadCart([])
-
 
         navigate(`/checkout/orderPlaced/${orderFormId}`)
 
