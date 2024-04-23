@@ -21,6 +21,7 @@
     "react-router-dom": "^6.20.1",
     "react-slick": "^0.29.0",
     "slick-carousel": "^1.8.1",
+    "sweetalert2": "^11.10.8",
     "zustand": "^4.4.7"
   },
   "devDependencies": {

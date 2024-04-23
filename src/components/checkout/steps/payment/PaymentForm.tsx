@@ -8,6 +8,7 @@ export const PaymentForm = () => {
 
     const { total } = useTotalCart()
     const { orderForm, updateOrderForm } = useOrderFormStore()
+    const [loading, setLoading] = useState(true)
     const [paymentMethods, setPaymentMethods] = useState<PaymentMethodsResponse[]>([])
     const [paymentMethodActive, setPaymentMethodActive] = useState(orderForm.paymentData.paymentSystem)
     const selectedMethodClass = "h-2 p-2 border-2 border-[color:var(--bg-color-secondary)] rounded-full bg-[color:var(--success)]"
@@ -37,6 +38,7 @@ export const PaymentForm = () => {
             const response = await getPaymentMethods()
 
             setPaymentMethods(response)
+            setLoading(false) 
         }
 
         fetchPaymentMethods()
@@ -50,6 +52,11 @@ export const PaymentForm = () => {
             <section className="py-5">
                 <ul className="flex flex-col gap-3">
                     {
+                        !paymentMethods.length && !loading ?
+                        <div className="p-8 border border-[var(--error)] bg-[color:var(--error-light)] text-center">
+                        Ocurrió un error al cargar los métodos de pago, por favor intenta de nuevo.
+                        </div>
+                        :
                         paymentMethods.map((paymentMethod, index) => (
                             <li key={index}>
                                 <div className="p-3 w-full bg-[color:var(--payments-color)] rounded-lg cursor-pointer hover:bg-[color:var(--primary-color)] flex items-center gap-2" onClick={() => setPaymentMethodActive(paymentMethod.name)}>

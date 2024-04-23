@@ -1,3 +1,4 @@
+import Swal from 'sweetalert2'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useCartStore, useCheckoutStepsStore, useOrderFormStore } from '@/store'
 import { ShippingValue, Total, TotalProducts } from '@/components'
@@ -27,13 +28,15 @@ export const Summary = () => {
 
         if (!orderFormId) throw new Error('orderFormId is required')
 
-        await setOrder(orderForm)
-
-        localStorage.removeItem('cart')
-        localStorage.removeItem('orderForm')
-
-        navigate(`/checkout/orderPlaced/${orderFormId}`)
-
+        try {
+            await setOrder(orderForm)
+            localStorage.removeItem('cart')
+            localStorage.removeItem('orderForm')
+    
+            navigate(`/checkout/orderPlaced/${orderFormId}`)
+        } catch (error) {
+            Swal.fire('Error', 'Ocurrió un error vuelva a intentarlo', 'error')
+        }
     }
 
     return (
