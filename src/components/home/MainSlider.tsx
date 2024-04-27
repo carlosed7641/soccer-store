@@ -23,7 +23,7 @@ export const MainSlider = () => {
   }, [])
 
   return (
-    <div className="bg-[color:var(--placeholder-color)] aspect-[16/15] lg:aspect-[205/64]">
+    <div className="bg-[color:var(--placeholder-color)] aspect-[75/64] lg:aspect-[1887/550]">
       <Slider {...MAIN_SLIDER_SETTINGS}>
         {
           banners.map(({ title, link, src }, idx) => (
