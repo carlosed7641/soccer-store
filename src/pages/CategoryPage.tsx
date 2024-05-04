@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
-import { useFiltersStore, useSearchProductStore } from '@/store'
+import { useSearchProductStore } from '@/store'
 import { SearchResult, Loading } from '@/components'
 import { decodeParam } from '@/helpers'
 import { getProducts } from '@/api/products'
@@ -10,7 +10,6 @@ export const CategoryPage = () => {
   const [loading, setLoading] = useState(true)
   const { category: categoryParam, subcategory: subcategoryParam } = useParams()
   const { products, setProducts } = useSearchProductStore()
-  const { clearFilters } = useFiltersStore()
 
   useEffect(() => {
 
@@ -31,13 +30,12 @@ export const CategoryPage = () => {
       }
 
       setLoading(false)
-      clearFilters()
     }
 
 
     fetchProduct()
 
-  }, [categoryParam, subcategoryParam, setProducts, clearFilters])
+  }, [categoryParam, subcategoryParam, setProducts])
 
 
   return (

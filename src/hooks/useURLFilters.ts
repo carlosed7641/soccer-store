@@ -41,8 +41,8 @@ export const useURLFilters = () => {
         // To avoid infinite loop - {} === {}
         if (JSON.stringify(urlFilters) === JSON.stringify(filters)) return
 
-        // if (Object.keys(filters).length > 0) 
-            setStopProgagation(true)
+
+        setStopProgagation(true)
 
         // To set the filters from the url
         for (const key in urlFilters) {
