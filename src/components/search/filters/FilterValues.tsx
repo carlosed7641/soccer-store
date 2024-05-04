@@ -31,8 +31,8 @@ export const FilterValues = ({ filter, isMobile }: FilterValuesProps) => {
         <>
             {
                 products.map((value, idx) => {
-
-                    const productValue = value[filter as keyof ProductProps]?.toString()
+    
+                     const productValue =  filter === 'subcategory' ? value.subcategory.name : value[filter as keyof ProductProps]?.toString()
 
                     if (uniqueKeysSet.has(productValue)) return
 
@@ -47,13 +47,13 @@ export const FilterValues = ({ filter, isMobile }: FilterValuesProps) => {
                                         :
                                         <li className="flex items-center gap-2 py-3 text-lg">
                                             <input className="cursor-pointer w-4 h-4" type="checkbox" id={`${productValue}-mb`} value={productValue}
-                                                onChange={handleChangeCheck} checked={isFilterChecked(productValue)} />
+                                                onChange={handleChangeCheck} checked={isFilterChecked(productValue!)} />
                                             <label className="cursor-pointer" htmlFor={`${productValue}-mb`}>{productValue}</label>
                                         </li>
                                     :
                                     <li className="flex items-center gap-1">
                                         <input className="cursor-pointer" type="checkbox" id={productValue} value={productValue}
-                                            onChange={handleChangeCheck} checked={isFilterChecked(productValue)} />
+                                            onChange={handleChangeCheck} checked={isFilterChecked(productValue!)} />
                                         <label className="cursor-pointer" htmlFor={productValue}>{productValue}</label>
                                     </li>
                             }

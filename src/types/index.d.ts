@@ -1,30 +1,48 @@
 import React from 'react'
 
+
 interface Category {
+    _id: number
+    name: string
+}
+interface Subcategory {
     id: number
     name: string
-    category: string
+    category: Category
 }
 
-interface CategoriesResponse {
-    mainSubcategories: Category[]
+interface FeaturedBrandsResponse {
+    name: string
+    image: string
+    productId: string
 }
 
-interface SourceImages {
-    desktop: string
-    mobile: string
-}
-
-interface Banner {
-    id: number
-    alt: string
-    url: string
-    target?: string
-    src: SourceImages
+interface PaymentMethodsResponse {
+    id: string
+    name: string
+    description?: string
+    accountNumber?: string
 }
 
 interface BannersResponse {
-    banners: Banner[]
+    title: string
+    link: {
+        url: string
+        target: string
+    },
+    src: {
+        desktop: string
+        mobile: string
+    }
+}
+
+interface SecondaryBannerResponse {
+    title: string
+    bannerId: string
+    src: {
+        desktop: string
+        mobile: string
+    }
 }
 
 interface MenuListProps {
@@ -53,16 +71,35 @@ interface PromiseItemProps {
     icon: React.ReactNode
 }
 
+interface CategoryResponse {
+    _id: string
+    name: string
+}
+
+interface SubcategoryResponse {
+    _id: string
+    name: string
+    category: CategoryResponse
+}
+
+interface ProductResponse {
+    total: number
+    products: ProductProps[]
+}
+
 interface ProductProps {
     id: number
     image: string
     name: string
     brand: string
     reference: string
-    category: string
-    subcategory: string
+    subcategory: SubcategoryResponse
     sellingPrice: number
     listPrice: number
+    status: boolean
+    stock: number
+    description?: string
+    productId: string
 }
 
 interface DiscountTagProps {
@@ -71,11 +108,6 @@ interface DiscountTagProps {
     fontSize?: string
 }
 
-interface ItemsProps {
-    id: number
-    name: string
-    link: string
-}
 interface FooterItems {
     name: string
     link: string
@@ -200,9 +232,17 @@ interface OrderForm {
 }
 
 interface FormValidations {
-    [key: string]: [(value: string | boolean)=> boolean, string]
+    [key: string]: [(value: string | boolean) => boolean, string]
 }
 
 interface FormDataValues {
     [key: string]: string | boolean
+}
+
+interface CollectionResponse {
+    title: string
+    status: boolean
+    collectionId: string
+    products: ProductProps[]
+    id: string
 }

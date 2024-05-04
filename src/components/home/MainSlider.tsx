@@ -1,22 +1,38 @@
 import Slider from 'react-slick'
 import { Link } from 'react-router-dom'
 import { getBanners } from '@/api'
-import { useFetchData, useResize } from '@/hooks'
+import { useResize } from '@/hooks'
 import { MAIN_SLIDER_SETTINGS, BREAKPOINTS } from '@/utils'
+import { useEffect, useState } from 'react'
+import { BannersResponse } from '@/types'
 
 export const MainSlider = () => {
 
-  const { data: banners } = useFetchData({ fetchDataFunction: getBanners })
+  const [banners, setBanners] = useState<BannersResponse[]>([])
   const { width } = useResize()
 
+  useEffect(() => {
+
+    const fetchBanners = async () => {
+      const banners = await getBanners()
+      setBanners(banners)
+    }
+
+    fetchBanners()
+    
+  }, [])
+
   return (
-    <div className="bg-[color:var(--placeholder-color)] aspect-[16/15] lg:aspect-[205/64]">
+    <div className="bg-[color:var(--placeholder-color)] aspect-[75/64] lg:aspect-[1887/550]">
       <Slider {...MAIN_SLIDER_SETTINGS}>
         {
-          banners?.map(({ id, url, src, alt, target }) => (
-            <Link to={url} className="!block" target={`${target ? target : '_self'}`} key={id}>
-              <img src={width > BREAKPOINTS.lg ? src.desktop : src.mobile} alt={alt} className="w-full" />
-            </Link>
+          banners.map(({ title, link, src }, idx) => (
+            !link.url.length ?
+              <img src={width > BREAKPOINTS.lg ? src.desktop : src.mobile} alt={title} className="w-full" key={idx} />
+              :
+              <Link to={link.url} className="!block" target={link.target} key={idx}>
+                <img src={width > BREAKPOINTS.lg ? src.desktop : src.mobile} alt={title} className="w-full" />
+              </Link>
           ))
         }
       </Slider>

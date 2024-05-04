@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
-import { useFiltersStore } from '@/store'
+import { useFiltersStore, useSearchProductStore } from '@/store'
 import { useFiltersQuery } from '@/hooks'
 import { findChangedFilter, filterOutBadFilters, getValidURLFilters } from '@/helpers'
 
@@ -12,6 +12,8 @@ export const useURLFilters = () => {
     const { search: searchPage } = useParams()
     const { filtersQuery } = useFiltersQuery()
     const { filters, setFilters, clearFilters } = useFiltersStore()
+    const { products } = useSearchProductStore()
+
 
     // To set the filters from the url when coming from the URL
     useEffect(() => {
@@ -35,10 +37,10 @@ export const useURLFilters = () => {
 
         if (!urlQueryFilters.length) return navigate(pathWithoutFilters)
 
-        const urlFilters = getValidURLFilters(urlQueryFilters)
-
+        const urlFilters = getValidURLFilters(products[0], urlQueryFilters)
         // To avoid infinite loop - {} === {}
         if (JSON.stringify(urlFilters) === JSON.stringify(filters)) return
+
 
         setStopProgagation(true)
 
@@ -85,7 +87,7 @@ export const useURLFilters = () => {
 
         if (!urlQueryFilters.length) return clearFilters()
 
-        const urlFilters = getValidURLFilters(urlQueryFilters)
+        const urlFilters = getValidURLFilters(products[0], urlQueryFilters)
 
         if (!urlFilters) return
 

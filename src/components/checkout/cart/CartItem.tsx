@@ -15,7 +15,7 @@ export const CartItem: FC<Cart> = ({ product, quantity }) => {
             <hr />
             <div className="flex items-center justify-between p-6 flex-col gap-3 md:flex-row">
                 <Link
-                    to={`/${createLink(product.name)}/p/${product.id}`}
+                    to={`/${createLink(product.name)}/p/${product.productId}`}
                     className="flex gap-5 items-center w-full"
                     title={product.name}
                 >
