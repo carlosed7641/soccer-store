@@ -1,6 +1,7 @@
 import { Settings } from 'react-slick'
 import { Address, Breakpoints, FooterItemsProps, Translations } from '@/types'
 
+// export const API_URL = import.meta.env.VITE_API_URL_DEV
 export const API_URL = import.meta.env.VITE_API_URL
 
 export const MAIN_SLIDER_SETTINGS: Settings = {
