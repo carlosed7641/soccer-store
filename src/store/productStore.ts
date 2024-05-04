@@ -13,8 +13,18 @@ export const useProductStore = create<ProductState>((set) => ({
         name: '',
         brand: '',
         reference: '',
-        category: '',
-        subcategory: '',
+        subcategory: {
+            _id: '',
+            name: '',
+            category: {
+                _id: '',
+                name: ''
+            }
+        },
+        status: true,
+        stock: 0,
+        description: '',
+        productId: '',
         sellingPrice: 0,
         listPrice: 0
     },
